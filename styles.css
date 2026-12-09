@@ -1,0 +1,1954 @@
+/* ==========================================================================
+   Bajo la Luna — Festival de Medio Otoño / Estética Sumi-e
+   Mobile-first, animaciones GPU (transform/opacity), paleta tradicional china
+   ========================================================================== */
+
+:root {
+  /* Paleta principal */
+  --sky-deep: #0B132B;
+  --sky-mid: #111B33;
+  --sky-horizon: #16213E;
+  --paper: #F6EFE2;
+  --paper-warm: #EDE2CE;
+  --ink: #271C19;
+  --ink-soft: #4F3E38;
+  --crimson: #9E2A2B;
+  --crimson-bright: #B83227;
+  --crimson-dark: #6D191B;
+  --crimson-deep: #511214;
+  --gold: #D4AF37;
+  --gold-soft: #E5CA78;
+  --gold-muted: rgba(212, 175, 55, 0.42);
+  --ivory: #F6EFE2;
+  --ivory-soft: rgba(246, 239, 226, 0.78);
+
+  /* Tipografía */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Valores dinámicos de la luna, brisa y nudo (actualizados por JS) */
+  --moon-glow: 0.14;
+  --moon-scale: 0.88;
+  --sky-warmth: 0;
+  --breeze-deg: 0deg;
+  --knot-tilt: 0deg;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--sky-deep);
+}
+
+body {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  color: var(--ivory);
+  background: linear-gradient(175deg, var(--sky-deep) 0%, var(--sky-mid) 48%, var(--sky-horizon) 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   FONDO ATMOSFÉRICO: CIELO, ESTRELLAS, NUBES, MONTAÑAS, LYCORIS Y FAROLES
+   ========================================================================== */
+
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0.04) 34%, transparent 66%),
+    radial-gradient(circle at 50% 88%, rgba(184, 50, 39, 0.09) 0%, transparent 55%);
+  opacity: calc(0.35 + var(--sky-warmth) * 0.65);
+  transition: opacity 0.9s ease;
+}
+
+/* Estrellas sutiles */
+.stars-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #F9F2DF;
+  opacity: var(--star-base, 0.35);
+  will-change: opacity, transform;
+  animation: starTwinkle var(--star-dur, 4.5s) ease-in-out var(--star-delay, 0s) infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: var(--star-min, 0.18);
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: var(--star-max, 0.8);
+    transform: scale(1.12);
+  }
+}
+
+/* Nubes tradicionales chinas */
+.cloud {
+  position: absolute;
+  color: rgba(212, 175, 55, 0.16);
+  will-change: transform;
+}
+
+.cloud--top-left {
+  top: 7%;
+  left: -34px;
+  width: clamp(160px, 46vw, 250px);
+  animation: cloudDriftRight 26s ease-in-out infinite alternate;
+}
+
+.cloud--top-right {
+  top: 18%;
+  right: -28px;
+  width: clamp(145px, 40vw, 230px);
+  color: rgba(246, 239, 226, 0.12);
+  animation: cloudDriftLeft 32s ease-in-out infinite alternate;
+}
+
+.cloud--mid {
+  bottom: 22%;
+  left: 50%;
+  width: clamp(200px, 58vw, 290px);
+  color: rgba(212, 175, 55, 0.1);
+  transform: translateX(-50%);
+  animation: cloudDriftMid 36s ease-in-out infinite alternate;
+}
+
+@keyframes cloudDriftRight {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(18px, -4px, 0); }
+}
+
+@keyframes cloudDriftLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-16px, 5px, 0); }
+}
+
+@keyframes cloudDriftMid {
+  0% { transform: translate3d(-54%, 0, 0); }
+  100% { transform: translate3d(-46%, -6px, 0); }
+}
+
+/* Montañas sumi-e */
+.sumie-mountains {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(95px, 19vh, 180px);
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   JARDÍN PROGRESIVO DE LYCORIS RADIATA (LIRIO ARAÑA ROJO)
+   Visible en primer plano decorativo (z-index: 5, pointer-events: none)
+   enmarcando el borde inferior y las esquinas sin tapar textos ni botones
+   ========================================================================== */
+
+.lycoris-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.lycoris-cluster {
+  position: absolute;
+  bottom: -4px;
+  overflow: visible;
+  pointer-events: none;
+  transition: filter 1s ease, opacity 0.9s ease;
+}
+
+.lycoris-cluster--left {
+  left: -10px;
+  width: clamp(134px, 37vw, 270px);
+  height: clamp(176px, 30vh, 365px);
+  opacity: 0.92;
+}
+
+.lycoris-cluster--right {
+  right: -10px;
+  width: clamp(134px, 37vw, 270px);
+  height: clamp(176px, 30vh, 365px);
+  opacity: 0.92;
+}
+
+.lycoris-cluster--garden {
+  left: 50%;
+  bottom: -8px;
+  width: min(680px, 104vw);
+  height: clamp(118px, 19vh, 190px);
+  transform: translate3d(-50%, 0, 0);
+  opacity: 0.95;
+}
+
+/* Brillo rojo-dorado sutil en Luna Llena y pantalla final */
+body[data-lycoris="3"] .lycoris-cluster--left,
+body[data-lycoris="3"] .lycoris-cluster--right,
+body[data-lycoris="final"] .lycoris-cluster {
+  filter: drop-shadow(0 0 11px rgba(230, 57, 70, 0.28)) drop-shadow(0 0 22px rgba(233, 196, 106, 0.16));
+}
+
+/* Balanceo de brisa nocturna (controlado sin cortes mediante variable CSS) */
+.lycoris-sway {
+  transform-box: view-box;
+  transform: rotate(calc(var(--breeze-deg, 0deg) * var(--sway-weight, 1)));
+  will-change: transform;
+}
+
+/* Trazos de tallos y hojas basales */
+.lycoris-leaf {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.7s ease;
+}
+
+.lycoris-stem {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease;
+}
+
+/* Capullos cerrados en las puntas (anclados en 0,0 = punta exacta del tallo) */
+.lycoris-bud {
+  transform-origin: 0px 0px;
+  transform: scale(0.05);
+  opacity: 0;
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+}
+
+/* Flor abierta (pétalos recurvados + estambres + aura nacen exactamente desde 0,0) */
+.lycoris-bloom {
+  transform-origin: 0px 0px;
+  transform: scale(0.08) rotate(-6deg);
+  opacity: 0;
+  transition:
+    transform 0.88s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.58s ease;
+}
+
+.lycoris-stamen {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+    opacity 0.4s ease 0s;
+}
+
+.lycoris-anther {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.2);
+  transition:
+    opacity 0.35s ease 0s,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+}
+
+.lycoris-aura {
+  opacity: 0;
+  transition: opacity 1.1s ease 0.25s;
+}
+
+/* ---- FASE 0: LUNA NUEVA — Brotan los primeros tallos finos ---- */
+body[data-lycoris="0"] .lycoris-leaf--corner {
+  stroke-dashoffset: 42;
+  opacity: 0.72;
+}
+
+body[data-lycoris="0"] .lycoris-plant--primary .lycoris-stem {
+  stroke-dashoffset: 46;
+  opacity: 0.92;
+}
+
+body[data-lycoris="0"] .lycoris-plant--secondary .lycoris-stem {
+  stroke-dashoffset: 76;
+  opacity: 0.72;
+}
+
+/* ---- FASE 1: CUARTO CRECIENTE — Tallos se alargan y brotan capullos ---- */
+body[data-lycoris="1"] .lycoris-leaf--corner {
+  stroke-dashoffset: 0;
+  opacity: 0.88;
+}
+
+body[data-lycoris="1"] .lycoris-plant--primary .lycoris-stem {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+body[data-lycoris="1"] .lycoris-plant--primary .lycoris-bud {
+  transform: scale(1);
+  opacity: 1;
+  transition-delay: 0.28s;
+}
+
+body[data-lycoris="1"] .lycoris-plant--secondary .lycoris-stem {
+  stroke-dashoffset: 30;
+  opacity: 0.9;
+}
+
+/* ---- FASE 2: GIBOSA CRECIENTE — Se abren las primeras flores ---- */
+body[data-lycoris="2"] .lycoris-leaf--corner,
+body[data-lycoris="3"] .lycoris-leaf--corner,
+body[data-lycoris="final"] .lycoris-leaf--corner {
+  stroke-dashoffset: 0;
+  opacity: 0.92;
+}
+
+body[data-lycoris="2"] .lycoris-plant--primary .lycoris-stem,
+body[data-lycoris="2"] .lycoris-plant--secondary .lycoris-stem {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+body[data-lycoris="2"] .lycoris-plant--primary .lycoris-bud {
+  transform: scale(0.32);
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+body[data-lycoris="2"] .lycoris-plant--primary .lycoris-bloom {
+  transform: scale(0.92) rotate(0deg);
+  opacity: 0.96;
+}
+
+body[data-lycoris="2"] .lycoris-plant--primary .lycoris-stamen {
+  stroke-dashoffset: 16;
+  opacity: 0.9;
+  transition-delay: var(--stamen-delay, 0.12s);
+}
+
+body[data-lycoris="2"] .lycoris-plant--primary .lycoris-anther {
+  opacity: 0.92;
+  transform: scale(0.95);
+  transition-delay: var(--anther-delay, 0.42s);
+}
+
+body[data-lycoris="2"] .lycoris-plant--secondary .lycoris-bud {
+  transform: scale(1);
+  opacity: 1;
+  transition-delay: 0.22s;
+}
+
+/* ---- FASE 3: LUNA LLENA — Florecimiento completo + brillo sutil ---- */
+body[data-lycoris="3"] .lycoris-plant--primary .lycoris-stem,
+body[data-lycoris="3"] .lycoris-plant--secondary .lycoris-stem,
+body[data-lycoris="final"] .lycoris-plant--primary .lycoris-stem,
+body[data-lycoris="final"] .lycoris-plant--secondary .lycoris-stem {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+body[data-lycoris="3"] .lycoris-plant--primary .lycoris-bud,
+body[data-lycoris="3"] .lycoris-plant--secondary .lycoris-bud,
+body[data-lycoris="final"] .lycoris-plant--primary .lycoris-bud,
+body[data-lycoris="final"] .lycoris-plant--secondary .lycoris-bud {
+  transform: scale(0.25);
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+body[data-lycoris="3"] .lycoris-plant--primary .lycoris-bloom,
+body[data-lycoris="3"] .lycoris-plant--secondary .lycoris-bloom,
+body[data-lycoris="final"] .lycoris-plant--primary .lycoris-bloom,
+body[data-lycoris="final"] .lycoris-plant--secondary .lycoris-bloom {
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+
+body[data-lycoris="3"] .lycoris-plant--primary .lycoris-stamen,
+body[data-lycoris="3"] .lycoris-plant--secondary .lycoris-stamen,
+body[data-lycoris="final"] .lycoris-plant--primary .lycoris-stamen,
+body[data-lycoris="final"] .lycoris-plant--secondary .lycoris-stamen {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: var(--stamen-delay, 0.12s);
+}
+
+body[data-lycoris="3"] .lycoris-plant--primary .lycoris-anther,
+body[data-lycoris="3"] .lycoris-plant--secondary .lycoris-anther,
+body[data-lycoris="final"] .lycoris-plant--primary .lycoris-anther,
+body[data-lycoris="final"] .lycoris-plant--secondary .lycoris-anther {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: var(--anther-delay, 0.42s);
+}
+
+body[data-lycoris="3"] .lycoris-plant--primary .lycoris-aura,
+body[data-lycoris="3"] .lycoris-plant--secondary .lycoris-aura,
+body[data-lycoris="final"] .lycoris-aura {
+  opacity: 0.72;
+}
+
+/* ---- PANTALLA FINAL — Jardín adicional a lo largo del borde inferior ---- */
+body[data-lycoris="final"] .lycoris-leaf--garden {
+  stroke-dashoffset: 0;
+  opacity: 0.85;
+  transition-delay: var(--garden-delay, 0.2s);
+}
+
+body[data-lycoris="final"] .lycoris-plant--final .lycoris-stem {
+  stroke-dashoffset: 0;
+  opacity: 0.96;
+  transition-delay: var(--garden-delay, 0.2s);
+}
+
+body[data-lycoris="final"] .lycoris-plant--final .lycoris-bloom {
+  transform: scale(1) rotate(0deg);
+  opacity: 0.98;
+  transition-delay: calc(var(--garden-delay, 0.2s) + 0.42s);
+}
+
+body[data-lycoris="final"] .lycoris-plant--final .lycoris-stamen {
+  stroke-dashoffset: 0;
+  opacity: 0.96;
+  transition-delay: calc(var(--garden-delay, 0.2s) + 0.62s);
+}
+
+body[data-lycoris="final"] .lycoris-plant--final .lycoris-anther {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: calc(var(--garden-delay, 0.2s) + 0.88s);
+}
+
+/* Pétalos rojos finos flotantes junto a los faroles en pantalla final */
+.petals-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.3s ease;
+}
+
+body[data-stage="final"] .petals-layer {
+  opacity: 1;
+}
+
+.floating-petal {
+  position: absolute;
+  bottom: -40px;
+  left: var(--px, 50%);
+  width: var(--psize, 18px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 6px rgba(230, 57, 70, 0.32));
+}
+
+body[data-stage="final"] .floating-petal {
+  animation: petalRise var(--pdur, 14s) linear var(--pdelay, 0s) infinite;
+}
+
+.floating-petal svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: petalFlutter var(--pflutter, 4.2s) ease-in-out var(--pflutter-delay, 0s) infinite alternate;
+}
+
+@keyframes petalRise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--prot-start, -18deg));
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--pmax-op, 0.78);
+  }
+  82% {
+    opacity: var(--pmax-op, 0.72);
+  }
+  100% {
+    transform: translate3d(var(--pdrift, 44px), calc(-100vh - 90px), 0) rotate(var(--prot-end, 82deg));
+    opacity: 0;
+  }
+}
+
+@keyframes petalFlutter {
+  0% {
+    transform: translate3d(-7px, 0, 0) rotate(-14deg) scaleY(1);
+  }
+  100% {
+    transform: translate3d(7px, -4px, 0) rotate(18deg) scaleY(0.84);
+  }
+}
+
+/* Motivo botánico superior derecho */
+.botanical {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.botanical--branch {
+  top: -6px;
+  right: -10px;
+  width: clamp(128px, 36vw, 200px);
+  opacity: 0.56;
+  transform-origin: top right;
+  animation: gentleSwayBranch 11s ease-in-out infinite alternate;
+}
+
+@keyframes gentleSwayBranch {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-1.6deg); }
+}
+
+/* Faroles chinos flotantes (Kongming) */
+.lanterns-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+body[data-lanterns="gentle"] .lanterns-layer {
+  opacity: 1;
+}
+
+body[data-lanterns="celebration"] .lanterns-layer {
+  opacity: 1;
+}
+
+.lantern {
+  position: absolute;
+  bottom: -120px;
+  left: var(--x, 50%);
+  width: var(--size, 34px);
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 12px rgba(235, 160, 66, 0.45));
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+
+.lantern--extra {
+  display: none;
+}
+
+body[data-lanterns="celebration"] .lantern--extra {
+  display: block;
+}
+
+body[data-lanterns="gentle"] .lantern--base,
+body[data-lanterns="celebration"] .lantern {
+  animation: lanternFloat var(--dur, 18s) linear var(--delay, 0s) infinite;
+}
+
+.lantern svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: lanternSway var(--sway-dur, 4.6s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+}
+
+@keyframes lanternFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(var(--scale, 1));
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--max-opacity, 0.85);
+  }
+  84% {
+    opacity: var(--max-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 20px), calc(-100vh - 180px), 0) scale(calc(var(--scale, 1) * 0.86));
+    opacity: 0;
+  }
+}
+
+@keyframes lanternSway {
+  0% { transform: translate3d(-4px, 0, 0) rotate(-2.2deg); }
+  100% { transform: translate3d(4px, 0, 0) rotate(2.2deg); }
+}
+
+/* ==========================================================================
+   ESTRUCTURA DE ETAPAS
+   ========================================================================== */
+
+.app-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding:
+    max(14px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(76px, calc(64px + env(safe-area-inset-bottom)))
+    max(16px, env(safe-area-inset-left));
+}
+
+.stage {
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 18px, 0) scale(0.985);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.72s;
+}
+
+.stage.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+/* ==========================================================================
+   ETAPA 1: EL SOBRE CERRADO (ESTILO TRADICIONAL CHINO CON SOLAPA RUYI Y NUDO)
+   ========================================================================== */
+
+.envelope-scene {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: min(296px, 80vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 1200px;
+  cursor: pointer;
+  outline: none;
+  animation: envelopeBreathe 5.5s ease-in-out infinite;
+}
+
+.envelope-wrapper:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 8px;
+  border-radius: 10px;
+}
+
+.envelope-wrapper.is-opening {
+  animation: none;
+  cursor: default;
+}
+
+@keyframes envelopeBreathe {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+
+.envelope-shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 72%;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(4, 8, 20, 0.72) 0%, transparent 72%);
+  pointer-events: none;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.envelope-wrapper.is-opening .envelope-shadow {
+  transform: scale(0.92);
+  opacity: 0.4;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 296 / 390;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background-color: #540E19;
+  box-shadow:
+    0 24px 52px rgba(3, 6, 18, 0.68),
+    0 0 0 1px rgba(212, 175, 55, 0.24);
+}
+
+/* Carta de papel arroz que emerge hacia arriba al abrir */
+.envelope-letter-preview {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 10%;
+  bottom: 11%;
+  z-index: 2;
+  border-radius: 5px;
+  background: linear-gradient(165deg, #FAF5EB 0%, var(--paper) 60%, #ECE1CC 100%);
+  box-shadow: 0 10px 26px rgba(5, 8, 20, 0.36);
+  padding: 14px;
+  transform: translate3d(0, 6px, 0) scale(0.97);
+  opacity: 0.96;
+  transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.46s, opacity 0.4s ease 0.4s;
+}
+
+.letter-preview-inner {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(158, 42, 43, 0.26);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 28px 14px 14px;
+  gap: 12px;
+}
+
+.letter-preview-moon {
+  font-size: 22px;
+  color: var(--crimson);
+  opacity: 0.72;
+  line-height: 1;
+}
+
+.letter-preview-lines {
+  width: 68%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.letter-preview-lines span {
+  display: block;
+  height: 1.5px;
+  border-radius: 2px;
+  background: rgba(79, 62, 56, 0.26);
+}
+
+.letter-preview-lines span:nth-child(2) {
+  width: 84%;
+  margin: 0 auto;
+}
+
+.letter-preview-lines span:nth-child(3) {
+  width: 56%;
+  margin: 0 auto;
+}
+
+/* Cuerpo frontal borgoña/carmesí con textura fina de papel algodón */
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 6px;
+  background-color: #7E1524;
+  background-image:
+    radial-gradient(ellipse at 50% 44%, rgba(164, 34, 52, 0.42) 0%, rgba(102, 16, 29, 0.52) 72%, rgba(72, 10, 19, 0.75) 100%),
+    repeating-linear-gradient(45deg, rgba(255, 232, 200, 0.025) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.04) 0 1px, transparent 1px 6px);
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 184, 0.16),
+    inset 0 -8px 18px rgba(42, 6, 12, 0.42);
+}
+
+.envelope-body-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Solapa superior festoneada (estilo ruyi) con perspectiva 3D */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 51.8%;
+  z-index: 4;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.74s cubic-bezier(0.38, 0.04, 0.24, 1) 0.2s;
+}
+
+.envelope-flap-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.envelope-flap-face--front {
+  filter: drop-shadow(0 8px 10px rgba(32, 4, 10, 0.52));
+}
+
+.envelope-flap-face--back {
+  transform: rotateX(180deg);
+}
+
+.flap-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.envelope-recipient {
+  position: relative;
+  z-index: 2;
+  margin-top: 38px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 4.4vw, 1.28rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(246, 232, 200, 0.9);
+  text-shadow: 0 1px 6px rgba(48, 8, 14, 0.6);
+}
+
+.envelope-recipient span {
+  font-style: italic;
+  font-weight: 600;
+  color: #F4DC9A;
+  letter-spacing: 0.03em;
+}
+
+/* Sello orgánico de lacre rojo con medallón dorado de luna llena */
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 47.5%;
+  z-index: 6;
+  width: 96px;
+  height: 96px;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  transform: translate3d(-50%, -50%, 14px);
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 8px 14px rgba(18, 3, 7, 0.62));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.wax-seal:hover {
+  transform: translate3d(-50%, -50%, 14px) scale(1.06);
+}
+
+.wax-seal:active {
+  transform: translate3d(-50%, -50%, 14px) scale(0.95);
+}
+
+.wax-seal-halo {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 198, 108, 0.45);
+  box-shadow: 0 0 22px rgba(235, 198, 108, 0.34);
+  animation: sealPulse 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sealPulse {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 0.85;
+  }
+}
+
+.wax-seal-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Texto "Toca el sello para abrir" dentro del sobre, debajo del lacre */
+.envelope-hint {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 18.5%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1.16rem, 4.8vw, 1.34rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  color: #F4DFB0;
+  text-shadow: 0 1px 6px rgba(36, 5, 10, 0.58);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  animation: hintPulse 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.envelope-hint.is-hidden {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  animation: none;
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.68; }
+  50% { opacity: 1; }
+}
+
+/* Nudo tradicional chino rojo con borla colgando del borde inferior del sobre */
+.chinese-knot-wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: -3px;
+  width: 88px;
+  transform-origin: top center;
+  transform: rotate(var(--knot-tilt, 0deg));
+  transition: opacity 0.55s ease, transform 0.22s ease-out;
+  filter: drop-shadow(0 8px 14px rgba(4, 7, 18, 0.58));
+}
+
+.chinese-knot-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: top center;
+  animation: knotPendulum 4.8s ease-in-out infinite alternate;
+}
+
+@keyframes knotPendulum {
+  0% { transform: rotate(-2.8deg); }
+  100% { transform: rotate(2.8deg); }
+}
+
+/* Estados de apertura del sobre */
+.envelope-wrapper.is-opening .wax-seal {
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 14px) scale(1.24) rotate(10deg);
+  pointer-events: none;
+}
+
+.envelope-wrapper.is-opening .envelope-flap {
+  transform: rotateX(-176deg);
+  z-index: 1;
+}
+
+.envelope-wrapper.is-opening .envelope-letter-preview {
+  transform: translate3d(0, -56%, 0) scale(1.02);
+}
+
+.envelope-wrapper.is-fading .envelope,
+.envelope-wrapper.is-fading .chinese-knot-wrap {
+  transform: translate3d(0, 18px, 0) scale(0.95);
+  opacity: 0;
+}
+
+/* ==========================================================================
+   ETAPA 2: SELECTOR INTERACTIVO DE FASES DE LA LUNA (DENTRO DEL PERGAMINO)
+   ========================================================================== */
+
+.moon-experience {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.moon-header {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.moon-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-style: italic;
+  letter-spacing: 0.14em;
+  color: rgba(229, 202, 120, 0.88);
+}
+
+.moon-eyebrow::before,
+.moon-eyebrow::after {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+}
+
+/* Ventana nocturna superior integrada dentro del pergamino */
+.scroll-night-window {
+  position: relative;
+  width: 100%;
+  padding: 12px 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 5px;
+  background: radial-gradient(circle at 50% 54%, #18274D 0%, #0F1A36 58%, #091127 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: inset 0 0 22px rgba(4, 8, 22, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Luna grande e interactiva dentro del pergamino */
+.moon-visual-wrap {
+  position: relative;
+  width: clamp(114px, 32vw, 148px);
+  height: clamp(114px, 32vw, 148px);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.moon-halo,
+.moon-halo-outer {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.45s ease, transform 0.55s ease;
+}
+
+.moon-halo {
+  inset: -14%;
+  background: radial-gradient(
+    circle,
+    rgba(246, 224, 166, 0.46) 0%,
+    rgba(212, 175, 55, 0.24) 44%,
+    rgba(212, 175, 55, 0.04) 72%,
+    transparent 82%
+  );
+  opacity: var(--moon-glow);
+  transform: scale(var(--moon-scale));
+}
+
+.moon-halo-outer {
+  inset: -34%;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.22) 0%,
+    rgba(212, 175, 55, 0.06) 46%,
+    transparent 74%
+  );
+  opacity: calc(var(--moon-glow) * 0.82);
+  transform: scale(calc(var(--moon-scale) * 1.05));
+}
+
+.moon-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(246, 225, 170, calc(var(--moon-glow) * 0.42)));
+  transition: filter 0.5s ease;
+}
+
+/* Cameo de Snow dentro de la ventana nocturna (solo al salir "Snow ya aprobó el plan") */
+.snow-cameo {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  z-index: 4;
+  width: clamp(134px, 38vw, 162px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-50%, 108%, 0) scale(0.92);
+  filter: drop-shadow(0 -2px 14px rgba(246, 224, 166, 0.36)) drop-shadow(0 6px 14px rgba(6, 10, 24, 0.52));
+  transition:
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+
+.snow-cameo.is-visible {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.snow-cameo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.snow-cameo.is-visible .snow-cameo-body {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: snowPurrSway 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes snowPurrSway {
+  0% { transform: rotate(-1.8deg) translate3d(0, 0, 0); }
+  100% { transform: rotate(1.8deg) translate3d(0, -2px, 0); }
+}
+
+/* Pergamino tradicional para el texto de las fases de la luna */
+.phase-scroll {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scroll-roller {
+  position: relative;
+  z-index: 3;
+  width: calc(100% + 12px);
+  height: 14px;
+  display: flex;
+  align-items: center;
+  filter: drop-shadow(0 5px 10px rgba(4, 8, 22, 0.55));
+}
+
+.roller-wood {
+  flex: 1;
+  height: 11px;
+  background: linear-gradient(180deg, #5A3626 0%, #381F16 45%, #20110C 80%, #44271B 100%);
+  border-top: 1px solid rgba(229, 202, 120, 0.34);
+  border-bottom: 1px solid rgba(10, 5, 4, 0.72);
+}
+
+.roller-cap {
+  width: 15px;
+  height: 14px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #F5E096 0%, var(--gold) 48%, #8F6B1A 85%, #C9A234 100%);
+  box-shadow: inset 0 0 0 1px rgba(78, 52, 10, 0.5);
+}
+
+.roller-cap--left {
+  border-radius: 5px 2px 2px 5px;
+  border-right: 1.5px solid #2A1710;
+}
+
+.roller-cap--right {
+  border-radius: 2px 5px 5px 2px;
+  border-left: 1.5px solid #2A1710;
+}
+
+/* Cuerpo de papel arroz envejecido del pergamino */
+.phase-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 9px 10px;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(175deg, #FBF6EC 0%, var(--paper) 54%, var(--paper-warm) 100%),
+    radial-gradient(rgba(110, 82, 54, 0.055) 0.7px, transparent 0.7px);
+  background-size: 100% 100%, 16px 16px;
+  color: var(--ink);
+  box-shadow:
+    0 20px 44px rgba(4, 8, 22, 0.52),
+    inset 0 10px 14px -10px rgba(34, 18, 12, 0.38),
+    inset 0 -10px 14px -10px rgba(34, 18, 12, 0.38);
+  transition: box-shadow 0.6s ease;
+}
+
+body[data-phase="3"] .phase-card {
+  box-shadow:
+    0 22px 48px rgba(4, 8, 22, 0.56),
+    0 0 30px rgba(212, 175, 55, 0.2),
+    inset 0 10px 14px -10px rgba(34, 18, 12, 0.34),
+    inset 0 -10px 14px -10px rgba(34, 18, 12, 0.34);
+}
+
+.phase-scroll-frame {
+  position: relative;
+  border: 1px solid rgba(158, 42, 43, 0.3);
+  border-radius: 4px;
+  padding: 11px 12px 13px;
+}
+
+.phase-body-wrap {
+  padding: 0 4px;
+}
+
+.phase-scroll-frame::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.scroll-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--crimson);
+  border-style: solid;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.scroll-corner--tl { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; }
+.scroll-corner--tr { top: -1px; right: -1px; border-width: 1.5px 1.5px 0 0; }
+.scroll-corner--bl { bottom: -1px; left: -1px; border-width: 0 0 1.5px 1.5px; }
+.scroll-corner--br { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; }
+
+.phase-card-accent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: rgba(158, 42, 43, 0.6);
+}
+
+.phase-card-line {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(158, 42, 43, 0.45), transparent);
+}
+
+.phase-card-diamond {
+  font-size: 7px;
+  line-height: 1;
+}
+
+.phase-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.phase-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.44rem, 5.8vw, 1.76rem);
+  font-weight: 700;
+  line-height: 1.12;
+  text-align: center;
+  color: var(--crimson-dark);
+  letter-spacing: 0.015em;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.phase-text {
+  font-size: clamp(0.88rem, 3.5vw, 0.95rem);
+  line-height: 1.56;
+  text-align: center;
+  color: var(--ink-soft);
+  min-height: 4.5em;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.phase-card.is-switching .phase-title,
+.phase-card.is-switching .phase-text {
+  opacity: 0;
+  transform: translate3d(0, 5px, 0);
+}
+
+/* ==========================================================================
+   ETAPA 3: RESPUESTA INTERACTIVA (SOLO EN LUNA LLENA)
+   ========================================================================== */
+
+.response-section {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+  pointer-events: none;
+  transition:
+    max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    margin-top 0.45s ease;
+}
+
+.response-section.is-visible {
+  max-height: 220px;
+  opacity: 1;
+  margin-top: 14px;
+  pointer-events: auto;
+}
+
+.response-arena {
+  position: relative;
+  width: 100%;
+  min-height: 128px;
+  padding: 12px 4px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 11px;
+  border-top: 1px solid rgba(158, 42, 43, 0.2);
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  max-width: 100%;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* Placa ornamental china estilo ruyi con espirales laterales sin deformación */
+.btn--plaque {
+  --plaque-fill: #791321;
+  --plaque-stroke: #DFBD72;
+  --plaque-curl: #E9CA82;
+  --plaque-text: #F7E3B2;
+  --plaque-border-w: 2px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  text-decoration: none;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.plaque-end {
+  height: 100%;
+  width: auto;
+  flex-shrink: 0;
+  display: block;
+  overflow: visible;
+}
+
+.plaque-end--right {
+  transform: scaleX(-1);
+}
+
+.plaque-fill {
+  fill: var(--plaque-fill);
+  transition: fill 0.3s ease;
+}
+
+.plaque-stroke {
+  stroke: var(--plaque-stroke);
+  transition: stroke 0.3s ease;
+}
+
+.plaque-curl {
+  stroke: var(--plaque-curl);
+  transition: stroke 0.3s ease;
+}
+
+.plaque-body {
+  height: calc(100% - 2px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 -1px;
+  padding: 0 12px;
+  background: var(--plaque-fill);
+  border-top: var(--plaque-border-w) solid var(--plaque-stroke);
+  border-bottom: var(--plaque-border-w) solid var(--plaque-stroke);
+  color: var(--plaque-text);
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Botón principal "Sí, me animo": protagonismo carmesí oscuro + dorado antiguo */
+.btn--primary {
+  position: relative;
+  z-index: 2;
+  --plaque-fill: #7B1321;
+  --plaque-stroke: #E4C276;
+  --plaque-curl: #EDD08B;
+  --plaque-text: #F9E6B8;
+  filter: drop-shadow(0 6px 14px rgba(84, 14, 24, 0.36)) drop-shadow(0 0 10px rgba(212, 175, 55, 0.2));
+}
+
+.btn--primary .plaque-body {
+  padding: 0 18px;
+  text-shadow: 0 1px 3px rgba(42, 6, 12, 0.48);
+}
+
+.btn--primary:hover {
+  --plaque-fill: #8E1828;
+  --plaque-stroke: #F1D48C;
+  transform: translate3d(0, -1px, 0) scale(1.02);
+  filter: drop-shadow(0 8px 18px rgba(102, 18, 30, 0.44)) drop-shadow(0 0 16px rgba(229, 202, 120, 0.34));
+}
+
+.btn--primary:active {
+  transform: translate3d(0, 1px, 0) scale(0.98);
+}
+
+/* Botón secundario / opciones de rechazo: mismo detalle ruyi pero discreto y de menor protagonismo */
+.btn--evasive {
+  position: relative;
+  z-index: 3;
+  height: 36px;
+  --plaque-fill: #EFE5D3;
+  --plaque-stroke: rgba(142, 82, 66, 0.46);
+  --plaque-curl: rgba(154, 98, 74, 0.42);
+  --plaque-text: #5E4A42;
+  --plaque-border-w: 1.4px;
+  will-change: transform;
+  filter: drop-shadow(0 2px 5px rgba(56, 36, 28, 0.1));
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+.btn--evasive .plaque-body {
+  height: calc(100% - 1.6px);
+  padding: 0 8px;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.btn--evasive:hover {
+  --plaque-fill: #EBDDC6;
+  --plaque-stroke: rgba(158, 42, 43, 0.56);
+  --plaque-curl: rgba(158, 42, 43, 0.52);
+  --plaque-text: var(--crimson-dark);
+}
+
+/* Cuando se rinde en el cuarto intento ("Bueno, sí"): adopta el estilo carmesí y dorado */
+.btn--evasive.is-surrendered {
+  height: 42px;
+  --plaque-fill: #851725;
+  --plaque-stroke: #E4C276;
+  --plaque-curl: #EDD08B;
+  --plaque-text: #F9E6B8;
+  --plaque-border-w: 1.7px;
+  filter: drop-shadow(0 5px 12px rgba(92, 16, 26, 0.34));
+}
+
+.btn--evasive.is-surrendered .plaque-body {
+  padding: 0 14px;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   CONTROLES DE FASES DENTRO DEL PERGAMINO: SLIDER + 4 BOTONES
+   ========================================================================== */
+
+.phase-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(158, 42, 43, 0.16);
+}
+
+.slider-wrap {
+  position: relative;
+  width: 100%;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.slider-track-bg {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(110, 24, 27, 0.14);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.slider-track-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--crimson-bright) 100%);
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phase-slider {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 26px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+.phase-slider:focus-visible {
+  outline: none;
+}
+
+.phase-slider::-webkit-slider-runnable-track {
+  height: 3.5px;
+  background: transparent;
+}
+
+.phase-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #FFF7DC 0%, var(--gold) 58%, var(--crimson) 100%);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1.5px rgba(158, 42, 43, 0.45), 0 3px 8px rgba(40, 14, 14, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.phase-slider:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.42), 0 4px 10px rgba(40, 14, 14, 0.35);
+}
+
+.phase-slider::-moz-range-track {
+  height: 3.5px;
+  background: transparent;
+}
+
+.phase-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #FFF7DC 0%, var(--gold) 58%, var(--crimson) 100%);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1.5px rgba(158, 42, 43, 0.45), 0 3px 8px rgba(40, 14, 14, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.phase-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.phase-btn {
+  appearance: none;
+  background: rgba(158, 42, 43, 0.05);
+  border: 1px solid rgba(158, 42, 43, 0.16);
+  border-radius: 10px;
+  padding: 6px 2px;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: rgba(79, 62, 56, 0.72);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    transform 0.22s ease,
+    box-shadow 0.28s ease;
+}
+
+.phase-btn:hover {
+  border-color: rgba(158, 42, 43, 0.42);
+  color: var(--crimson-dark);
+}
+
+.phase-btn:active {
+  transform: scale(0.96);
+}
+
+.phase-btn:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+.phase-btn.is-active {
+  background: linear-gradient(180deg, rgba(158, 42, 43, 0.12) 0%, rgba(212, 175, 55, 0.18) 100%);
+  border-color: rgba(158, 42, 43, 0.56);
+  color: var(--crimson-dark);
+  box-shadow: 0 3px 10px rgba(110, 24, 27, 0.12);
+}
+
+.phase-icon {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  color: rgba(79, 62, 56, 0.56);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.phase-btn.is-active .phase-icon {
+  color: var(--crimson);
+  transform: scale(1.08);
+}
+
+.phase-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.phase-btn-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+/* ==========================================================================
+   PANTALLA FINAL: CARTA EN PAPEL ARROZ + BOTÓN DE WHATSAPP
+   ========================================================================== */
+
+.final-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.final-letter {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  padding: 12px;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(160deg, #FBF6EC 0%, var(--paper) 52%, var(--paper-warm) 100%),
+    radial-gradient(rgba(110, 82, 54, 0.055) 0.7px, transparent 0.7px);
+  background-size: 100% 100%, 16px 16px;
+  color: var(--ink);
+  box-shadow:
+    0 24px 60px rgba(4, 8, 20, 0.62),
+    0 0 38px rgba(212, 175, 55, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transform: translate3d(0, 14px, 0) scale(0.97);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.stage--final.is-active .final-letter {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.final-letter-frame {
+  position: relative;
+  border: 1px solid rgba(158, 42, 43, 0.32);
+  border-radius: 7px;
+  padding: clamp(26px, 6vw, 36px) clamp(22px, 5.5vw, 32px);
+}
+
+.final-letter-frame::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.paper-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--crimson);
+  border-style: solid;
+  opacity: 0.55;
+}
+
+.paper-corner--tl { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; }
+.paper-corner--tr { top: -1px; right: -1px; border-width: 1.5px 1.5px 0 0; }
+.paper-corner--bl { bottom: -1px; left: -1px; border-width: 0 0 1.5px 1.5px; }
+.paper-corner--br { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; }
+
+.final-moon-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.emblem-line {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(158, 42, 43, 0.45), transparent);
+}
+
+.emblem-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F2D88B 0%, var(--gold) 70%, #B48A25 100%);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+}
+
+.final-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 6.8vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--crimson-dark);
+  margin-bottom: 16px;
+}
+
+.final-body {
+  font-size: clamp(0.95rem, 3.8vw, 1.02rem);
+  line-height: 1.72;
+  text-align: center;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+}
+
+.final-signature-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.final-signature {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.chop-seal {
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  border: 1.3px solid var(--crimson);
+  color: var(--crimson);
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  opacity: 0.82;
+  transform: rotate(-3deg);
+}
+
+/* Botón de WhatsApp con placa ornamental china */
+.btn-whatsapp {
+  height: 46px;
+  --plaque-fill: #7B1321;
+  --plaque-stroke: #E4C276;
+  --plaque-curl: #EDD08B;
+  --plaque-text: #F9E6B8;
+  --plaque-border-w: 1.9px;
+  filter: drop-shadow(0 8px 18px rgba(4, 8, 22, 0.48)) drop-shadow(0 0 12px rgba(212, 175, 55, 0.2));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.plaque-body--wa {
+  gap: 8px;
+  padding: 0 14px;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.btn-whatsapp:hover {
+  --plaque-fill: #8E1828;
+  --plaque-stroke: #F1D48C;
+  transform: translate3d(0, -1px, 0) scale(1.02);
+  filter: drop-shadow(0 10px 22px rgba(4, 8, 22, 0.56)) drop-shadow(0 0 18px rgba(229, 202, 120, 0.34));
+}
+
+.btn-whatsapp:active {
+  transform: translate3d(0, 1px, 0) scale(0.98);
+}
+
+.btn-whatsapp:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.wa-icon {
+  width: 17px;
+  height: 17px;
+  color: var(--gold-soft);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   AJUSTES RESPONSIVE PARA TABLET / ESCRITORIO Y PANTALLAS BAJAS
+   ========================================================================== */
+
+@media (min-width: 720px) {
+  .stage {
+    max-width: 470px;
+  }
+
+  .envelope-wrapper {
+    width: 326px;
+  }
+
+  .phase-card {
+    padding: 11px 12px;
+  }
+
+  .phase-scroll-frame {
+    padding: 14px 18px 16px;
+  }
+
+  .response-arena {
+    min-height: 134px;
+  }
+
+  .lycoris-cluster--left,
+  .lycoris-cluster--right {
+    width: 280px;
+    height: 390px;
+  }
+}
+
+@media (max-height: 700px) {
+  .app-shell {
+    padding-bottom: max(58px, calc(48px + env(safe-area-inset-bottom)));
+  }
+
+  .scroll-night-window {
+    padding: 8px 8px 10px;
+    margin-bottom: 8px;
+  }
+
+  .moon-visual-wrap {
+    width: 98px;
+    height: 98px;
+  }
+
+  .phase-card {
+    padding: 7px 8px;
+  }
+
+  .phase-scroll-frame {
+    padding: 9px 10px 10px;
+  }
+
+  .phase-text {
+    min-height: 4em;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .response-arena {
+    min-height: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+  }
+}

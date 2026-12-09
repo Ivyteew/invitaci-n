@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B132B">
+  <title>Para Pandebono — Bajo la luna</title>
+  <meta name="description" content="Una pequeña carta bajo la luna para Pandebono.">
+
+  <!-- Open Graph para vista previa elegante en WhatsApp -->
+  <meta property="og:title" content="Para: Pandebono">
+  <meta property="og:description" content="Tienes una carta cerrada bajo la luna.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Cormorant Garamond (serif poética) + Plus Jakarta Sans (limpia y legible) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-stage="envelope" data-phase="0" data-lycoris="dormant">
+  <!-- Fondo atmosférico: cielo nocturno índigo, estrellas, nubes tradicionales, montañas sumi-e y faroles -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-glow"></div>
+    <div class="stars-layer" id="starsLayer"></div>
+
+    <!-- Nubes estilizadas estilo tradicional chino (Xiangyun) -->
+    <svg class="cloud cloud--top-left" viewBox="0 0 260 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 58H218C234 58 244 48 244 37C244 26 234 18 221 18C211 18 204 23 201 29C196 15 182 6 164 6C146 6 131 16 126 30C121 24 112 21 102 21C88 21 77 30 75 41C68 37 59 35 50 37C39 39 32 47 32 55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+      <path d="M46 66H194C204 66 211 61 213 55" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+      <path d="M148 34C148 26 156 20 165 20C173 20 179 25 179 31C179 36 174 40 168 40C163 40 160 37 160 34" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity="0.8"/>
+    </svg>
+
+    <svg class="cloud cloud--top-right" viewBox="0 0 240 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M226 54H36C21 54 12 45 12 35C12 24 22 17 34 17C43 17 50 22 53 28C58 14 72 6 89 6C106 6 121 16 125 29C131 23 139 20 149 20C162 20 172 28 174 39C181 35 189 34 198 36C207 38 214 45 214 52" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+      <path d="M98 32C98 25 91 20 83 20C76 20 71 24 71 30C71 35 76 38 81 38C85 38 88 36 88 33" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>
+    </svg>
+
+    <svg class="cloud cloud--mid" viewBox="0 0 280 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 49H252C263 49 270 42 270 34C270 25 262 19 251 19C243 19 237 23 234 28C228 16 214 9 197 9C181 9 167 18 162 30C155 25 145 23 135 25C125 27 118 34 116 42C107 37 95 36 85 40C77 43 72 47 70 49" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+      <path d="M182 32C182 26 189 21 197 21C204 21 209 25 209 30C209 35 204 38 199 38" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+    </svg>
+
+    <!-- Capa de faroles chinos flotantes (generados por JS para rendimiento fluido) -->
+    <div class="lanterns-layer" id="lanternsLayer"></div>
+
+    <!-- Silueta sutil de montañas estilo pintura sumi-e en el horizonte -->
+    <svg class="sumie-mountains" viewBox="0 0 1440 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="mountainFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1E2D52" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#0B132B" stop-opacity="0.92"/>
+        </linearGradient>
+        <linearGradient id="mountainNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#111A36" stop-opacity="0.62"/>
+          <stop offset="100%" stop-color="#070C1D" stop-opacity="0.98"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 175C120 130 230 105 350 138C470 170 570 95 710 112C850 129 940 70 1080 105C1220 140 1330 92 1440 128V240H0V175Z" fill="url(#mountainFar)"/>
+      <path d="M0 205C150 165 260 190 420 162C580 134 690 198 860 160C1030 122 1180 176 1310 156C1375 146 1412 152 1440 162V240H0V205Z" fill="url(#mountainNear)"/>
+    </svg>
+
+    <!-- Rama fina en esquina superior derecha -->
+    <svg class="botanical botanical--branch" viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M210 14C172 24 142 42 108 58C76 73 48 80 18 78" stroke="#9C7E3B" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+      <path d="M138 42C122 28 106 18 86 14" stroke="#9C7E3B" stroke-width="0.95" stroke-linecap="round" opacity="0.45"/>
+      <path d="M96 63C84 78 72 92 54 102" stroke="#9C7E3B" stroke-width="0.95" stroke-linecap="round" opacity="0.45"/>
+      <!-- Pequeños brotes carmesí y dorados -->
+      <circle cx="84" cy="14" r="2.8" fill="#B83227" opacity="0.7"/>
+      <circle cx="53" cy="103" r="2.4" fill="#B83227" opacity="0.65"/>
+      <circle cx="18" cy="78" r="2.6" fill="#D4AF37" opacity="0.65"/>
+      <circle cx="118" cy="31" r="2" fill="#D4AF37" opacity="0.55"/>
+      <circle cx="71" cy="73" r="2" fill="#B83227" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <!-- Contenedor principal -->
+  <main class="app-shell">
+    <!-- ==================== ETAPA 1: EL SOBRE CERRADO ==================== -->
+    <section class="stage stage--envelope is-active" id="stageEnvelope" aria-label="Sobre cerrado">
+      <div class="envelope-scene">
+        <div
+          class="envelope-wrapper"
+          id="envelopeTrigger"
+          role="button"
+          tabindex="0"
+          aria-label="Abrir sobre para Pandebono"
+        >
+          <div class="envelope-shadow"></div>
+
+          <div class="envelope" id="envelope">
+            <!-- Base trasera del sobre -->
+            <div class="envelope-back"></div>
+
+            <!-- Carta de papel arroz que emerge al abrir -->
+            <div class="envelope-letter-preview" aria-hidden="true">
+              <div class="letter-preview-inner">
+                <span class="letter-preview-moon">☽</span>
+                <div class="letter-preview-lines">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cuerpo frontal vertical carmesí con marco doble y celosías chinas doradas -->
+            <div class="envelope-front">
+              <svg class="envelope-body-art" viewBox="0 0 296 390" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="goldStrokeBody" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#F2D99B"/>
+                    <stop offset="50%" stop-color="#D4AF37"/>
+                    <stop offset="100%" stop-color="#B98E2B"/>
+                  </linearGradient>
+                  <!-- Celosía geométrica tradicional china (esquina inferior izquierda) -->
+                  <g id="bodyCornerLattice" stroke="url(#goldStrokeBody)" stroke-width="1.65" fill="none" stroke-linecap="square">
+                    <!-- Borde exterior e interior de esquina -->
+                    <path d="M 10 318 V 380 H 72"/>
+                    <path d="M 17 318 V 373 H 72"/>
+                    <!-- Retícula geométrica escalonada -->
+                    <rect x="17" y="357" width="16" height="16"/>
+                    <rect x="22" y="362" width="6" height="6"/>
+                    <path d="M 17 343 H 33 V 357"/>
+                    <path d="M 25 343 V 357"/>
+                    <path d="M 17 331 H 26 V 343"/>
+                    <path d="M 33 373 V 357 H 47 V 373"/>
+                    <path d="M 33 365 H 47"/>
+                    <path d="M 47 373 V 364 H 59 V 373"/>
+                    <path d="M 33 349 H 41 V 357"/>
+                  </g>
+                </defs>
+
+                <!-- Líneas doradas dobles laterales e inferior -->
+                <path d="M 10 66 V 380 H 286 V 66" fill="none" stroke="url(#goldStrokeBody)" stroke-width="1.6"/>
+                <path d="M 17 66 V 373 H 279 V 66" fill="none" stroke="url(#goldStrokeBody)" stroke-width="1.15" opacity="0.88"/>
+
+                <!-- Esquinas inferiores con celosía china dorada -->
+                <use href="#bodyCornerLattice"/>
+                <use href="#bodyCornerLattice" transform="translate(296 0) scale(-1 1)"/>
+              </svg>
+
+              <!-- Texto dentro del cuerpo inferior del sobre -->
+              <p class="envelope-hint" id="envelopeHint">
+                <span>Toca el sello</span>
+                <span>para abrir 🏮</span>
+              </p>
+            </div>
+
+            <!-- Solapa superior festoneada (estilo ruyi chino) con rotación 3D -->
+            <div class="envelope-flap" id="envelopeFlap">
+              <div class="envelope-flap-face envelope-flap-face--front">
+                <svg class="flap-svg" viewBox="0 0 296 202" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="flapPaperGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+                      <stop offset="0%" stop-color="#9A1F30"/>
+                      <stop offset="55%" stop-color="#841727"/>
+                      <stop offset="100%" stop-color="#6F1220"/>
+                    </linearGradient>
+                    <linearGradient id="goldStrokeFlap" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#F5DF9F"/>
+                      <stop offset="50%" stop-color="#D8B249"/>
+                      <stop offset="100%" stop-color="#BA8E2C"/>
+                    </linearGradient>
+                    <!-- Celosía geométrica superior izquierda -->
+                    <g id="flapCornerLattice" stroke="url(#goldStrokeFlap)" stroke-width="1.65" fill="none" stroke-linecap="square">
+                      <rect x="17" y="17" width="16" height="16"/>
+                      <rect x="22" y="22" width="6" height="6"/>
+                      <path d="M 33 17 H 47 V 33 H 33"/>
+                      <path d="M 33 25 H 47"/>
+                      <path d="M 47 17 H 59 V 26 H 47"/>
+                      <path d="M 17 33 V 47 H 33 V 33"/>
+                      <path d="M 25 33 V 47"/>
+                      <path d="M 17 47 V 59 H 26 V 47"/>
+                      <path d="M 33 41 H 41 V 33"/>
+                    </g>
+                  </defs>
+
+                  <!-- Silueta festoneada ruyi de la solapa -->
+                  <path
+                    d="M 0 0 H 296 V 76 C 296 98 277 111 256 113 C 235 162 192 188 148 188 C 104 188 61 162 40 113 C 19 111 0 98 0 76 Z"
+                    fill="url(#flapPaperGrad)"
+                  />
+
+                  <!-- Marco dorado exterior siguiendo la curva ruyi -->
+                  <path
+                    d="M 10 10 H 286 V 74 C 286 92 271 102 251 104 C 231 151 190 177 148 177 C 106 177 65 151 45 104 C 25 102 10 92 10 74 Z"
+                    fill="none"
+                    stroke="url(#goldStrokeFlap)"
+                    stroke-width="1.65"
+                  />
+
+                  <!-- Marco dorado interior siguiendo la curva ruyi -->
+                  <path
+                    d="M 17 17 H 279 V 72 C 279 86 266 95 247 97 C 227 143 188 170 148 170 C 108 170 69 143 49 97 C 30 95 17 86 17 72 Z"
+                    fill="none"
+                    stroke="url(#goldStrokeFlap)"
+                    stroke-width="1.15"
+                    opacity="0.9"
+                  />
+
+                  <!-- Celosías chinas doradas en las dos esquinas superiores -->
+                  <use href="#flapCornerLattice"/>
+                  <use href="#flapCornerLattice" transform="translate(296 0) scale(-1 1)"/>
+                </svg>
+
+                <!-- Destinatario en la parte superior de la solapa -->
+                <p class="envelope-recipient">Para: <span>Pandebono</span></p>
+              </div>
+
+              <div class="envelope-flap-face envelope-flap-face--back">
+                <svg class="flap-svg" viewBox="0 0 296 202" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    d="M 0 0 H 296 V 76 C 296 98 277 111 256 113 C 235 162 192 188 148 188 C 104 188 61 162 40 113 C 19 111 0 98 0 76 Z"
+                    fill="#67121E"
+                  />
+                  <path
+                    d="M 12 12 H 284 V 74 C 284 91 270 101 251 103 C 231 149 190 175 148 175 C 106 175 65 149 45 103 C 26 101 12 91 12 74 Z"
+                    fill="none"
+                    stroke="rgba(212, 175, 55, 0.35)"
+                    stroke-width="1.1"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Sello orgánico de lacre rojo brillante con medallón de luna llena dorada -->
+            <button
+              type="button"
+              class="wax-seal"
+              id="waxSeal"
+              aria-label="Tocar el sello de lacre para abrir el sobre"
+            >
+              <span class="wax-seal-halo"></span>
+              <svg class="wax-seal-svg" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <radialGradient id="waxBodyGrad" cx="34%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#D73B35"/>
+                    <stop offset="45%" stop-color="#A82022"/>
+                    <stop offset="82%" stop-color="#7B1317"/>
+                    <stop offset="100%" stop-color="#580C10"/>
+                  </radialGradient>
+                  <radialGradient id="waxInnerBevel" cx="50%" cy="50%" r="50%">
+                    <stop offset="72%" stop-color="#580C10" stop-opacity="0"/>
+                    <stop offset="94%" stop-color="#4A090D" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#DE4C42" stop-opacity="0.5"/>
+                  </radialGradient>
+                  <radialGradient id="goldMoonMedallion" cx="38%" cy="34%" r="68%">
+                    <stop offset="0%" stop-color="#FCEBB2"/>
+                    <stop offset="45%" stop-color="#E5BC5B"/>
+                    <stop offset="85%" stop-color="#C2902C"/>
+                    <stop offset="100%" stop-color="#9A6C1B"/>
+                  </radialGradient>
+                  <clipPath id="medallionClip">
+                    <circle cx="56" cy="56" r="24.5"/>
+                  </clipPath>
+                </defs>
+
+                <!-- Contorno orgánico de lacre derretido -->
+                <path
+                  d="M 56 7 C 68 5 79 9 85 18 C 91 27 97 34 102 45 C 107 56 104 68 96 77 C 89 85 88 96 77 101 C 66 106 55 101 44 103 C 32 105 21 97 17 86 C 13 76 6 68 7 56 C 8 44 15 36 18 25 C 22 14 33 9 44 9 C 48 9 52 7.5 56 7 Z"
+                  fill="url(#waxBodyGrad)"
+                />
+
+                <!-- Brillos especulares de cera roja -->
+                <path d="M 25 26 C 32 15 47 11 63 13 C 73 14 82 19 87 28" stroke="rgba(255, 198, 182, 0.45)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                <path d="M 15 58 C 14 71 21 84 31 92" stroke="rgba(255, 175, 160, 0.25)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                <path d="M 96 52 C 98 64 92 77 83 86" stroke="rgba(255, 175, 160, 0.28)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+                <!-- Anillo hundido del sello -->
+                <circle cx="56" cy="56" r="32.5" fill="none" stroke="rgba(68, 10, 14, 0.72)" stroke-width="3.2"/>
+                <circle cx="56" cy="56" r="30.2" fill="url(#waxInnerBevel)" stroke="rgba(232, 92, 78, 0.45)" stroke-width="1"/>
+
+                <!-- Medallón dorado central con luna llena en relieve -->
+                <circle cx="56" cy="56" r="25.5" fill="#7D1418"/>
+                <circle cx="56" cy="56" r="24.5" fill="url(#goldMoonMedallion)"/>
+
+                <!-- Relieve de mares y cráteres lunares sobre el oro -->
+                <g clip-path="url(#medallionClip)" fill="#9A4121">
+                  <path d="M 33 44 C 37 36 47 34 55 37 C 52 43 48 47 46 53 C 49 58 45 64 40 67 C 34 65 31 55 33 44 Z" opacity="0.48"/>
+                  <path d="M 58 39 C 65 36 74 41 78 49 C 74 52 69 51 66 56 C 62 54 61 48 56 46 C 55 43 56 41 58 39 Z" opacity="0.62"/>
+                  <path d="M 52 46 C 57 45 62 50 61 55 C 58 56 54 55 52 51 Z" opacity="0.54"/>
+                  <path d="M 65 56 C 72 55 77 61 74 68 C 68 69 63 64 65 56 Z" opacity="0.52"/>
+                  <circle cx="47" cy="69" r="3.4" opacity="0.4"/>
+                  <circle cx="57" cy="65" r="2.2" opacity="0.45"/>
+                  <circle cx="42" cy="48" r="2.6" opacity="0.35"/>
+                  <circle cx="66" cy="46" r="2.1" opacity="0.45"/>
+                </g>
+
+                <!-- Borde sutil metálico del medallón -->
+                <circle cx="56" cy="56" r="24.5" fill="none" stroke="rgba(255, 244, 198, 0.72)" stroke-width="1"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Nudo tradicional chino rojo (Pan Chang) con borla sedosa colgando del sobre -->
+          <div class="chinese-knot-wrap" id="chineseKnotWrap" aria-hidden="true">
+            <svg class="chinese-knot-svg" viewBox="0 0 110 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="knotSilkRed" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#D92E32"/>
+                  <stop offset="50%" stop-color="#A6181E"/>
+                  <stop offset="100%" stop-color="#6E0E13"/>
+                </linearGradient>
+                <linearGradient id="knotBeadGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FBE9A6"/>
+                  <stop offset="55%" stop-color="#D4AF37"/>
+                  <stop offset="100%" stop-color="#966D19"/>
+                </linearGradient>
+                <linearGradient id="tasselSilk" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#C82228"/>
+                  <stop offset="55%" stop-color="#9B161C"/>
+                  <stop offset="100%" stop-color="#630D12"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Doble cordón superior unido al borde inferior del sobre -->
+              <path d="M 52 0 L 54 19 M 58 0 L 56 19" stroke="#9B161C" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="55" cy="19" r="3.8" fill="url(#knotBeadGold)"/>
+
+              <!-- 4 lazos trébol externos del nudo eterno -->
+              <!-- Superior -->
+              <path d="M 55 24 C 46 15 39 24 47 32 M 55 24 C 64 15 71 24 63 32" stroke="url(#knotSilkRed)" stroke-width="4.4" stroke-linecap="round"/>
+              <!-- Inferior -->
+              <path d="M 55 76 C 46 85 39 76 47 68 M 55 76 C 64 85 71 76 63 68" stroke="url(#knotSilkRed)" stroke-width="4.4" stroke-linecap="round"/>
+              <!-- Izquierdo -->
+              <path d="M 32 50 C 17 39 17 61 32 50 M 36 42 C 22 33 19 46 31 50 M 36 58 C 22 67 19 54 31 50" stroke="url(#knotSilkRed)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Derecho -->
+              <path d="M 78 50 C 93 39 93 61 78 50 M 74 42 C 88 33 91 46 79 50 M 74 58 C 88 67 91 54 79 50" stroke="url(#knotSilkRed)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Rombo trenzado central (Pan Chang) -->
+              <path d="M 55 26 L 78 50 L 55 74 L 32 50 Z" fill="#5D0D12" stroke="url(#knotSilkRed)" stroke-width="4.5" stroke-linejoin="round"/>
+              <!-- Hebras entrelazadas del centro -->
+              <g stroke="#D92E32" stroke-width="3.6" stroke-linecap="round">
+                <path d="M 45 36 L 69 60"/>
+                <path d="M 41 44 L 61 64"/>
+                <path d="M 49 32 L 69 52"/>
+              </g>
+              <g stroke="#B81D23" stroke-width="3.6" stroke-linecap="round">
+                <path d="M 65 36 L 41 60"/>
+                <path d="M 69 44 L 49 64"/>
+                <path d="M 61 32 L 41 52"/>
+              </g>
+              <!-- Brillos finos de seda sobre el trenzado -->
+              <g stroke="rgba(255, 178, 166, 0.36)" stroke-width="1" stroke-linecap="round">
+                <path d="M 47 38 L 63 54"/>
+                <path d="M 63 38 L 47 54"/>
+                <path d="M 55 29 L 74 48"/>
+              </g>
+
+              <!-- Cuenta dorada + cuello dorado de la borla -->
+              <path d="M 55 75 V 86" stroke="#9B161C" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="55" cy="87" r="4.4" fill="url(#knotBeadGold)"/>
+              <path d="M 49 92 H 61 L 62.5 103 H 47.5 Z" fill="#A6181E"/>
+              <rect x="47.5" y="96" width="15" height="3.2" rx="1.4" fill="url(#knotBeadGold)"/>
+              <rect x="47" y="101" width="16" height="2" rx="1" fill="url(#knotBeadGold)"/>
+
+              <!-- Borla roja de seda con caída natural -->
+              <path d="M 48 103 C 45 119 42 136 39 151 L 71 151 C 68 136 65 119 62 103 Z" fill="url(#tasselSilk)"/>
+              <g stroke="#DE3438" stroke-width="1.15" stroke-linecap="round" opacity="0.65">
+                <path d="M 50 104 C 48 120 46 136 44 151"/>
+                <path d="M 53 104 C 52 120 51 136 50 152"/>
+                <path d="M 55.5 104 V 152"/>
+                <path d="M 58 104 C 59 120 60 136 61 152"/>
+                <path d="M 60.5 104 C 62 120 64 136 66 151"/>
+              </g>
+              <g stroke="rgba(68, 8, 12, 0.5)" stroke-width="0.9" stroke-linecap="round">
+                <path d="M 49 106 L 42 150"/>
+                <path d="M 54 106 L 52 151"/>
+                <path d="M 57 106 L 59 151"/>
+                <path d="M 61 106 L 68 150"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 2: SELECTOR DE FASES LUNARES (TODO DENTRO DEL PERGAMINO) ==================== -->
+    <section class="stage stage--moon" id="stageMoon" aria-label="Fases de la luna" aria-hidden="true">
+      <div class="moon-experience">
+        <!-- Pergamino tradicional que contiene la luna, los mensajes, los botones y los controles -->
+        <div class="phase-scroll">
+          <div class="scroll-roller scroll-roller--top" aria-hidden="true">
+            <span class="roller-cap roller-cap--left"></span>
+            <span class="roller-wood"></span>
+            <span class="roller-cap roller-cap--right"></span>
+          </div>
+
+          <article class="phase-card" id="phaseCard" aria-live="polite">
+            <div class="phase-scroll-frame">
+              <span class="scroll-corner scroll-corner--tl" aria-hidden="true"></span>
+              <span class="scroll-corner scroll-corner--tr" aria-hidden="true"></span>
+              <span class="scroll-corner scroll-corner--bl" aria-hidden="true"></span>
+              <span class="scroll-corner scroll-corner--br" aria-hidden="true"></span>
+
+              <!-- Ventana nocturna dentro del pergamino con la luna interactiva -->
+              <div class="scroll-night-window">
+                <header class="moon-header">
+                  <span class="moon-eyebrow">Bajo la misma luna</span>
+                </header>
+
+                <div class="moon-visual-wrap">
+                  <div class="moon-halo" id="moonHalo"></div>
+                  <div class="moon-halo-outer" id="moonHaloOuter"></div>
+
+                  <svg
+                    class="moon-svg"
+                    id="moonSvg"
+                    viewBox="0 0 220 220"
+                    role="img"
+                    aria-label="Ilustración interactiva de la fase actual de la luna"
+                  >
+                    <defs>
+                      <clipPath id="moonDiskClip">
+                        <circle cx="110" cy="110" r="84"/>
+                      </clipPath>
+
+                      <radialGradient id="moonLitGrad" cx="42%" cy="38%" r="65%">
+                        <stop offset="0%" stop-color="#FFFDF6"/>
+                        <stop offset="55%" stop-color="#F6E8C8"/>
+                        <stop offset="86%" stop-color="#E4CA93"/>
+                        <stop offset="100%" stop-color="#CFA963"/>
+                      </radialGradient>
+
+                      <radialGradient id="moonDarkGrad" cx="55%" cy="50%" r="65%">
+                        <stop offset="0%" stop-color="#192544"/>
+                        <stop offset="80%" stop-color="#111A35"/>
+                        <stop offset="100%" stop-color="#0B132B"/>
+                      </radialGradient>
+
+                      <radialGradient id="moonLimbShade" cx="50%" cy="50%" r="50%">
+                        <stop offset="76%" stop-color="#0B132B" stop-opacity="0"/>
+                        <stop offset="100%" stop-color="#0B132B" stop-opacity="0.28"/>
+                      </radialGradient>
+
+                      <filter id="terminatorBlur" x="-15%" y="-15%" width="130%" height="130%">
+                        <feGaussianBlur stdDeviation="2.6"/>
+                      </filter>
+
+                      <filter id="mariaBlur" x="-10%" y="-10%" width="120%" height="120%">
+                        <feGaussianBlur stdDeviation="3.2"/>
+                      </filter>
+                    </defs>
+
+                    <circle cx="110" cy="110" r="95" fill="none" stroke="rgba(212, 175, 55, 0.2)" stroke-width="0.9" stroke-dasharray="2 5"/>
+                    <circle cx="110" cy="110" r="84" fill="url(#moonDarkGrad)"/>
+
+                    <g clip-path="url(#moonDiskClip)">
+                      <mask id="phaseMask">
+                        <rect x="0" y="0" width="220" height="220" fill="black"/>
+                        <path id="moonPhasePath" d="" fill="white" filter="url(#terminatorBlur)"/>
+                      </mask>
+
+                      <g mask="url(#phaseMask)">
+                        <circle cx="110" cy="110" r="84" fill="url(#moonLitGrad)"/>
+
+                        <g filter="url(#mariaBlur)" opacity="0.26" fill="#9E8258">
+                          <ellipse cx="88" cy="78" rx="22" ry="16" transform="rotate(-18 88 78)"/>
+                          <ellipse cx="132" cy="86" rx="18" ry="24" transform="rotate(14 132 86)"/>
+                          <ellipse cx="112" cy="126" rx="26" ry="15" transform="rotate(-8 112 126)"/>
+                          <ellipse cx="74" cy="118" rx="14" ry="19" transform="rotate(20 74 118)"/>
+                          <circle cx="144" cy="122" r="12"/>
+                          <circle cx="102" cy="64" r="9"/>
+                        </g>
+
+                        <g opacity="0.16" fill="#B5986B">
+                          <circle cx="122" cy="152" r="6.5"/>
+                          <circle cx="78" cy="96" r="4.5"/>
+                          <circle cx="148" cy="102" r="5"/>
+                          <circle cx="98" cy="144" r="3.8"/>
+                        </g>
+
+                        <circle cx="110" cy="110" r="84" fill="url(#moonLimbShade)"/>
+                      </g>
+                    </g>
+
+                    <circle cx="110" cy="110" r="84" fill="none" stroke="rgba(246, 239, 226, 0.2)" stroke-width="1"/>
+                  </svg>
+                </div>
+
+                <!-- Cameo de Snow (aparece solo cuando el botón muestra "Snow ya aprobó el plan") -->
+                <div class="snow-cameo" id="snowCameo" aria-hidden="true">
+                  <svg class="snow-cameo-svg" viewBox="0 0 180 146" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Snow aprobando el plan con su corbatín de puntos blancos">
+                    <defs>
+                      <filter id="snowSoftBlur" x="-15%" y="-15%" width="130%" height="130%">
+                        <feGaussianBlur stdDeviation="1.3"/>
+                      </filter>
+                      <radialGradient id="snowCoat" cx="46%" cy="38%" r="64%">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="70%" stop-color="#F6F3ED"/>
+                        <stop offset="100%" stop-color="#DDD8CF"/>
+                      </radialGradient>
+                      <linearGradient id="snowGrayLeft" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#6E7078"/>
+                        <stop offset="65%" stop-color="#52545C"/>
+                        <stop offset="100%" stop-color="#3E4048"/>
+                      </linearGradient>
+                      <linearGradient id="snowGrayRight" x1="0.2" y1="0" x2="0.8" y2="1">
+                        <stop offset="0%" stop-color="#585A63"/>
+                        <stop offset="55%" stop-color="#40424B"/>
+                        <stop offset="100%" stop-color="#2D2F37"/>
+                      </linearGradient>
+                      <linearGradient id="snowNoseBridge" x1="0.5" y1="0" x2="0.5" y2="1">
+                        <stop offset="0%" stop-color="#CFA99E" stop-opacity="0.72"/>
+                        <stop offset="100%" stop-color="#B98A7E" stop-opacity="0.92"/>
+                      </linearGradient>
+                    </defs>
+
+                    <g class="snow-cameo-body">
+                      <!-- Hombros / pecho esponjoso blanco -->
+                      <path d="M 36 146 C 38 114 58 98 90 98 C 122 98 142 114 144 146 Z" fill="url(#snowCoat)"/>
+                      <!-- Sombra suave de cuello -->
+                      <ellipse cx="90" cy="112" rx="34" ry="12" fill="#CFC9BE" opacity="0.45" filter="url(#snowSoftBlur)"/>
+
+                      <!-- Oreja izquierda (gris medio) -->
+                      <path d="M 55 56 L 45 20 C 44.5 17.5 47.2 16 49.4 17.6 L 74 37 Z" fill="url(#snowGrayLeft)"/>
+                      <path d="M 56 50 L 50 26 L 68 40 Z" fill="#C9BCC0" opacity="0.48"/>
+
+                      <!-- Oreja derecha (gris oscuro más amplia, como en la foto) -->
+                      <path d="M 124 58 L 138 16 C 139 13.5 136 12 133.5 13.8 L 106 36 Z" fill="url(#snowGrayRight)"/>
+                      <path d="M 123 51 L 132 23 L 112 39 Z" fill="#8B90A2" opacity="0.46"/>
+
+                      <!-- Cabeza redonda y suave de Snow -->
+                      <ellipse cx="90" cy="69" rx="40" ry="34.5" fill="url(#snowCoat)"/>
+
+                      <!-- Mancha gris superior izquierda (corta sobre la frente izquierda) -->
+                      <path d="M 52 58 C 54 42 66 34 84 35 C 79 42 71 48 61 52 C 56 54 53 56 52 58 Z" fill="url(#snowGrayLeft)"/>
+                      <!-- Pequeño mechón gris moteado al centro de la frente -->
+                      <path d="M 81 36 C 85 35 89 37 91 41 C 87 42 83 41 81 36 Z" fill="#636670" opacity="0.72" filter="url(#snowSoftBlur)"/>
+
+                      <!-- Mancha gris asimétrica grande en lado derecho (oreja y sien/mejilla derecha) -->
+                      <path d="M 129 70 C 132 52 121 35 96 35 C 101 44 108 53 117 61 C 122 66 126 70 129 70 Z" fill="url(#snowGrayRight)"/>
+                      <!-- Transición suave peluda de las manchas -->
+                      <path d="M 58 49 C 65 44 74 41 80 41" stroke="#6E717A" stroke-width="2.6" stroke-linecap="round" opacity="0.34" filter="url(#snowSoftBlur)"/>
+                      <path d="M 101 42 C 109 49 117 57 125 65" stroke="#535660" stroke-width="3" stroke-linecap="round" opacity="0.38" filter="url(#snowSoftBlur)"/>
+
+                      <!-- Ojos cerrados plácidos y felices (expresión exacta de la foto) -->
+                      <path d="M 66 64 C 71 67.5 76.5 68 81 66.2" stroke="#322D32" stroke-width="2.1" stroke-linecap="round"/>
+                      <path d="M 67 65.8 C 71.5 68.5 76 68.8 80 67.4" stroke="#8C7E80" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/>
+
+                      <path d="M 114 63.5 C 109 67 103.5 67.8 99 66.2" stroke="#322D32" stroke-width="2.1" stroke-linecap="round"/>
+                      <path d="M 113 65.4 C 108.5 68.2 104 68.6 100 67.3" stroke="#8C7E80" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/>
+
+                      <!-- Puente de la nariz rosado/beige con pequitas sutiles -->
+                      <path d="M 85 69 C 86.2 63.5 93.2 63.5 94.5 69 L 96 77.5 L 83.5 77.5 Z" fill="url(#snowNoseBridge)" filter="url(#snowSoftBlur)"/>
+                      <g fill="#7A5A54" opacity="0.62">
+                        <circle cx="88.5" cy="68.5" r="0.9"/>
+                        <circle cx="91.8" cy="70.2" r="0.8"/>
+                        <circle cx="87.2" cy="72.4" r="0.75"/>
+                        <circle cx="92.5" cy="73.5" r="0.85"/>
+                      </g>
+
+                      <!-- Naricita triangular negra característica -->
+                      <path d="M 84.2 76.8 C 84.2 75 95.3 75 95.3 76.8 C 95.3 79 91.8 82.8 89.8 82.8 C 87.8 82.8 84.2 79 84.2 76.8 Z" fill="#242226"/>
+
+                      <!-- Almohadillas de bigotes y sonrisa tranquila -->
+                      <path d="M 89.8 82.8 V 85.4 M 89.8 85.4 C 87 88.2 82.2 88.4 79.6 86.4 M 89.8 85.4 C 92.6 88.2 97.4 88.4 100 86.4" stroke="#5A5250" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <!-- Sombrita gris suave en la barbilla -->
+                      <ellipse cx="90" cy="92.2" rx="8.5" ry="3.2" fill="#8A888E" opacity="0.32" filter="url(#snowSoftBlur)"/>
+
+                      <!-- Bigotes blancos/finos delicados -->
+                      <g stroke="#D6D2CA" stroke-width="0.95" stroke-linecap="round" opacity="0.85">
+                        <path d="M 68 78 L 43 75"/>
+                        <path d="M 67 82 L 42 84"/>
+                        <path d="M 69 86 L 47 92"/>
+                        <path d="M 111 78 L 137 75"/>
+                        <path d="M 112 82 L 138 84"/>
+                        <path d="M 110 86 L 133 92"/>
+                      </g>
+
+                      <!-- Corbatín oscuro con puntos blancos (polka-dot bowtie, fiel a la foto) -->
+                      <g transform="translate(90 107) rotate(3)">
+                        <!-- Lazo izquierdo -->
+                        <path d="M -3 0 L -27 -10.5 C -30 -11.5 -32.5 -8.8 -32.5 -4.2 L -32 4.8 C -32 9.4 -29.5 11.4 -26.5 10.2 L -3 1.5 Z" fill="#182133" stroke="#0E1422" stroke-width="0.9"/>
+                        <!-- Lazo derecho -->
+                        <path d="M 3 0 L 27 -10.5 C 30 -11.5 32.5 -8.8 32.5 -4.2 L 32 4.8 C 32 9.4 29.5 11.4 26.5 10.2 L 3 1.5 Z" fill="#182133" stroke="#0E1422" stroke-width="0.9"/>
+                        <!-- Nudo central -->
+                        <rect x="-5.2" y="-5" width="10.4" height="10.4" rx="3.2" fill="#222F47" stroke="#0E1422" stroke-width="0.8"/>
+                        <!-- Puntos blancos ordenados -->
+                        <g fill="#F6F4EE">
+                          <circle cx="-25.5" cy="-5.2" r="1.45"/>
+                          <circle cx="-26" cy="4.2" r="1.45"/>
+                          <circle cx="-18.5" cy="-1.2" r="1.4"/>
+                          <circle cx="-16" cy="5.5" r="1.3"/>
+                          <circle cx="-11" cy="-4.2" r="1.3"/>
+                          <circle cx="-10" cy="1.8" r="1.25"/>
+                          <circle cx="25.5" cy="-5.2" r="1.45"/>
+                          <circle cx="26" cy="4.2" r="1.45"/>
+                          <circle cx="18.5" cy="-1.2" r="1.4"/>
+                          <circle cx="16" cy="5.5" r="1.3"/>
+                          <circle cx="11" cy="-4.2" r="1.3"/>
+                          <circle cx="10" cy="1.8" r="1.25"/>
+                          <circle cx="0" cy="-1.2" r="1.25"/>
+                          <circle cx="0.6" cy="2.6" r="1.15"/>
+                        </g>
+                      </g>
+
+                      <!-- Patita blanca con pequitas grises asomando abajo a la derecha -->
+                      <g transform="translate(126 128)">
+                        <ellipse cx="8" cy="10" rx="11.5" ry="9" fill="#FAF7F1" stroke="#D5CFC4" stroke-width="0.9"/>
+                        <circle cx="3" cy="6" r="1.5" fill="#4E5058" opacity="0.78"/>
+                        <circle cx="11" cy="5" r="1.1" fill="#4E5058" opacity="0.65"/>
+                        <circle cx="6" cy="12" r="1.2" fill="#4E5058" opacity="0.6"/>
+                        <path d="M 4 14 V 18 M 10 14.5 V 18.5" stroke="#C5BEB2" stroke-width="0.9" stroke-linecap="round"/>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Contenido de la fase actual dentro del papel arroz -->
+              <div class="phase-body-wrap">
+                <div class="phase-card-accent" aria-hidden="true">
+                  <span class="phase-card-line"></span>
+                  <span class="phase-card-diamond">◆</span>
+                  <span class="phase-card-line"></span>
+                </div>
+
+                <div class="phase-card-head">
+                  <h1 class="phase-title" id="phaseTitle">Luna Nueva</h1>
+                </div>
+
+                <p class="phase-text" id="phaseText"></p>
+
+                <!-- ==================== ETAPA 3: RESPUESTA INTERACTIVA (SOLO EN LUNA LLENA) ==================== -->
+                <div class="response-section" id="responseSection" aria-hidden="true">
+                  <div class="response-arena" id="responseArena">
+                    <button type="button" class="btn btn--plaque btn--primary" id="btnAccept">
+                      <svg class="plaque-end plaque-end--left" viewBox="0 0 34 48" fill="none" aria-hidden="true">
+                        <path class="plaque-fill" d="M 34.5 2 H 26 C 20 2 18 5 18 9 C 12 9 8 14 7 19 C 5.5 22 3 23.5 1.5 24 C 3 24.5 5.5 26 7 29 C 8 34 12 39 18 39 C 18 43 20 46 26 46 H 34.5 Z"/>
+                        <path class="plaque-stroke" d="M 34.5 2 H 26 C 20 2 18 5 18 9 C 12 9 8 14 7 19 C 5.5 22 3 23.5 1.5 24 C 3 24.5 5.5 26 7 29 C 8 34 12 39 18 39 C 18 43 20 46 26 46 H 34.5" stroke-width="2" stroke-linejoin="round"/>
+                        <path class="plaque-curl" d="M 18 9 C 12.5 9.5 10.5 14 12 17.5 C 13.5 20.5 17.5 20.5 18.5 17.8 C 19.2 15.8 17.2 14.2 15.6 15.2" stroke-width="1.8" stroke-linecap="round"/>
+                        <path class="plaque-curl" d="M 18 39 C 12.5 38.5 10.5 34 12 30.5 C 13.5 27.5 17.5 27.5 18.5 30.2 C 19.2 32.2 17.2 33.8 15.6 32.8" stroke-width="1.8" stroke-linecap="round"/>
+                      </svg>
+                      <span class="plaque-body">Sí, me animo</span>
+                      <svg class="plaque-end plaque-end--right" viewBox="0 0 34 48" fill="none" aria-hidden="true">
+                        <path class="plaque-fill" d="M 34.5 2 H 26 C 20 2 18 5 18 9 C 12 9 8 14 7 19 C 5.5 22 3 23.5 1.5 24 C 3 24.5 5.5 26 7 29 C 8 34 12 39 18 39 C 18 43 20 46 26 46 H 34.5 Z"/>
+                        <path class="plaque-stroke" d="M 34.5 2 H 26 C 20 2 18 5 18 9 C 12 9 8 14 7 19 C 5.5 22 3 23.5 1.5 24 C 3 24.5 5.5 26 7 29 C 8 34 12 39 18 39 C 18 43 20 46 26 46 H 34.5" stroke-width="2" stroke-linejoin="round"/>
+                        <path class="plaque-curl" d="M 18 9 C 12.5 9.5 10.5 14 12 17.5 C 13.5 20.5 17.5 20.5 18.5 17.8 C 19.2 15.8 17.2 14.2 15.6 15.2" stroke-width="1.8" stroke-linecap="round"/>
+                        <path class="plaque-curl" d="M 18 39 C 12.5 38.5 10.5 34 12 30.5 C 13.5 27.5 17.5 27.5 18.5 30.2 C 19.2 32.2 17.2 33.8 15.6 32.8" stroke-width="1.8" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+
+                    <button type="button" class="btn btn--plaque btn--evasive" id="btnDecline">
+                      <svg class="plaque-end plaque-end--left" viewBox="0 0 34 48" fill="none" aria-hidden="true">
+                        <path class="plaque-fill" d="M 34.5 2 H 26 C 20 2 18 5 18 9 C 12 9 8 14 7 19 C 5.5 22 3 23.5 1.5 24 C 3 24.5 5.5 26 7 29 C 8 34 12 39 18 39 C 18 43 20 46 26 46 H 34.5 Z"/>
+                        <path class="plaque-stroke" d="M 34.5 2 H 26 C 20 2 18 5 18 9 C 12 9 8 14 7 19 C 5.5 22 3 23.5 1.5 24 C 3 24.5 5.5 26 7 29 C 8 34 12 39 18 39 C 18 43 20 46 26 46 H 34.5" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path class="plaque-curl" d="M 18 9 C 12.5 9.5 10.5 14 12 17.5 C 13.5 20.5 17.5 20.5 18.5 17.8 C 19.2 15.8 17.2 14.2 15.6 15.2" stroke-width="1.6" stroke-linecap="round"/>
+                        <path class="plaque-curl" d="M 18 39 C 12.5 38.5 10.5 34 12 30.5 C 13.5 27.5 17.5 27.5 18.5 30.2 C 19.2 32.2 17.2 33.8 15.6 32.8" stroke-width="1.6" stroke-linecap="round"/>
+                      </svg>
+                      <span class="plaque-body">Mmm, no sé</span>
+                      <svg class="plaque-end plaque-end--right" viewBox="0 0 34 48" fill="none" aria-hidden="true">
+                        <path class="plaque-fill" d="M 34.5 2 H 26 C 20 2 18 5 18 9 C 12 9 8 14 7 19 C 5.5 22 3 23.5 1.5 24 C 3 24.5 5.5 26 7 29 C 8 34 12 39 18 39 C 18 43 20 46 26 46 H 34.5 Z"/>
+                        <path class="plaque-stroke" d="M 34.5 2 H 26 C 20 2 18 5 18 9 C 12 9 8 14 7 19 C 5.5 22 3 23.5 1.5 24 C 3 24.5 5.5 26 7 29 C 8 34 12 39 18 39 C 18 43 20 46 26 46 H 34.5" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path class="plaque-curl" d="M 18 9 C 12.5 9.5 10.5 14 12 17.5 C 13.5 20.5 17.5 20.5 18.5 17.8 C 19.2 15.8 17.2 14.2 15.6 15.2" stroke-width="1.6" stroke-linecap="round"/>
+                        <path class="plaque-curl" d="M 18 39 C 12.5 38.5 10.5 34 12 30.5 C 13.5 27.5 17.5 27.5 18.5 30.2 C 19.2 32.2 17.2 33.8 15.6 32.8" stroke-width="1.6" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Controles sincronizados dentro del pergamino: Slider + 4 fases -->
+                <nav class="phase-controls" aria-label="Selector de fases de la luna">
+                  <div class="slider-wrap">
+                    <label for="phaseSlider" class="sr-only">Desliza para cambiar de fase lunar</label>
+                    <div class="slider-track-bg" aria-hidden="true">
+                      <div class="slider-track-fill" id="sliderFill"></div>
+                    </div>
+                    <input
+                      type="range"
+                      id="phaseSlider"
+                      class="phase-slider"
+                      min="0"
+                      max="3"
+                      step="1"
+                      value="0"
+                      aria-valuemin="0"
+                      aria-valuemax="3"
+                      aria-valuenow="0"
+                      aria-valuetext="Luna Nueva"
+                    >
+                  </div>
+
+                  <div class="phase-buttons" role="tablist" aria-label="Elegir fase de la luna">
+                    <button type="button" class="phase-btn is-active" data-phase="0" role="tab" aria-selected="true">
+                      <span class="phase-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.45"/><path d="M14.5 4.2A8.5 8.5 0 0 1 14.5 19.8A6.8 8.5 0 0 0 14.5 4.2Z" fill="currentColor"/></svg>
+                      </span>
+                      <span class="phase-btn-label">Nueva</span>
+                    </button>
+
+                    <button type="button" class="phase-btn" data-phase="1" role="tab" aria-selected="false">
+                      <span class="phase-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.45"/><path d="M12 3.5A8.5 8.5 0 0 1 12 20.5A3 8.5 0 0 0 12 3.5Z" fill="currentColor"/></svg>
+                      </span>
+                      <span class="phase-btn-label">Creciente</span>
+                    </button>
+
+                    <button type="button" class="phase-btn" data-phase="2" role="tab" aria-selected="false">
+                      <span class="phase-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.45"/><path d="M12 3.5A8.5 8.5 0 0 1 12 20.5A4.4 8.5 0 0 1 12 3.5Z" fill="currentColor"/></svg>
+                      </span>
+                      <span class="phase-btn-label">Gibosa</span>
+                    </button>
+
+                    <button type="button" class="phase-btn" data-phase="3" role="tab" aria-selected="false">
+                      <span class="phase-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="currentColor"/></svg>
+                      </span>
+                      <span class="phase-btn-label">Llena</span>
+                    </button>
+                  </div>
+                </nav>
+              </div>
+            </div>
+          </article>
+
+          <div class="scroll-roller scroll-roller--bottom" aria-hidden="true">
+            <span class="roller-cap roller-cap--left"></span>
+            <span class="roller-wood"></span>
+            <span class="roller-cap roller-cap--right"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA FINAL AL ACEPTAR ==================== -->
+    <section class="stage stage--final" id="stageFinal" aria-label="Carta final" aria-hidden="true">
+      <div class="final-wrap">
+        <article class="final-letter">
+          <!-- Marco interior tradicional -->
+          <div class="final-letter-frame">
+            <span class="paper-corner paper-corner--tl" aria-hidden="true"></span>
+            <span class="paper-corner paper-corner--tr" aria-hidden="true"></span>
+            <span class="paper-corner paper-corner--bl" aria-hidden="true"></span>
+            <span class="paper-corner paper-corner--br" aria-hidden="true"></span>
+
+            <!-- Pequeña luna llena dorada en el encabezado -->
+            <div class="final-moon-emblem" aria-hidden="true">
+              <span class="emblem-line"></span>
+              <span class="emblem-dot"></span>
+              <span class="emblem-line"></span>
+            </div>
+
+            <h2 class="final-title" id="finalTitle">¡Trato hecho, Pandebono!</h2>
+
+            <p class="final-body" id="finalBody">
+              ¿Qué día te queda más fácil y cuadramos? Prometo llevar mejor pulso esta vez (y confío en que vuelvas a dejar el cortador de panela en la casa).
+            </p>
+
+            <div class="final-signature-row">
+              <p class="final-signature" id="finalSignature">— Postre de Maracuyá</p>
+              <!-- Sello rojo tradicional minimalista (hanko/chop) -->
+              <span class="chop-seal" aria-hidden="true" title="Luna llena">月</span>
+            </div>
+          </div>
+        </article>
+
+        <a
+          href="#"
+          id="whatsappLink"
+          class="btn-whatsapp btn--plaque"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="plaque-end plaque-end--left" viewBox="0 0 34 48" fill="none" aria-hidden="true">
+            <path class="plaque-fill" d="M 34.5 2 H 26 C 20 2 18 5 18 9 C 12 9 8 14 7 19 C 5.5 22 3 23.5 1.5 24 C 3 24.5 5.5 26 7 29 C 8 34 12 39 18 39 C 18 43 20 46 26 46 H 34.5 Z"/>
+            <path class="plaque-stroke" d="M 34.5 2 H 26 C 20 2 18 5 18 9 C 12 9 8 14 7 19 C 5.5 22 3 23.5 1.5 24 C 3 24.5 5.5 26 7 29 C 8 34 12 39 18 39 C 18 43 20 46 26 46 H 34.5" stroke-width="2" stroke-linejoin="round"/>
+            <path class="plaque-curl" d="M 18 9 C 12.5 9.5 10.5 14 12 17.5 C 13.5 20.5 17.5 20.5 18.5 17.8 C 19.2 15.8 17.2 14.2 15.6 15.2" stroke-width="1.7" stroke-linecap="round"/>
+            <path class="plaque-curl" d="M 18 39 C 12.5 38.5 10.5 34 12 30.5 C 13.5 27.5 17.5 27.5 18.5 30.2 C 19.2 32.2 17.2 33.8 15.6 32.8" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span class="plaque-body plaque-body--wa">
+            <svg class="wa-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 3.2C7.14 3.2 3.2 7.14 3.2 12C3.2 13.71 3.69 15.31 4.54 16.66L3.4 20.6L7.47 19.51C8.78 20.28 10.34 20.72 12 20.72C16.86 20.72 20.8 16.86 20.8 12C20.8 7.14 16.86 3.2 12 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M9.3 8.9C9.1 8.5 8.9 8.5 8.6 8.5C8.4 8.5 8.1 8.6 7.9 8.8C7.7 9.1 7.1 9.6 7.1 10.7C7.1 11.8 7.9 12.9 8 13C8.1 13.2 9.6 15.5 11.9 16.4C13.8 17.2 14.2 17 14.6 17C15 16.9 16 16.4 16.2 15.8C16.4 15.2 16.4 14.7 16.3 14.6C16.2 14.5 16 14.4 15.7 14.2C15.4 14.1 14.2 13.5 14 13.4C13.7 13.3 13.6 13.3 13.4 13.5C13.2 13.8 12.8 14.3 12.6 14.5C12.5 14.7 12.3 14.7 12 14.5C11.7 14.4 10.9 14.1 10 13.3C9.3 12.6 8.8 11.8 8.7 11.5C8.5 11.2 8.7 11.1 8.8 10.9C9 10.8 9.1 10.6 9.3 10.4C9.4 10.2 9.5 10.1 9.6 9.9C9.7 9.7 9.6 9.5 9.5 9.4L9.3 8.9Z" fill="currentColor"/>
+            </svg>
+            <span>Avisarle por WhatsApp</span>
+          </span>
+          <svg class="plaque-end plaque-end--right" viewBox="0 0 34 48" fill="none" aria-hidden="true">
+            <path class="plaque-fill" d="M 34.5 2 H 26 C 20 2 18 5 18 9 C 12 9 8 14 7 19 C 5.5 22 3 23.5 1.5 24 C 3 24.5 5.5 26 7 29 C 8 34 12 39 18 39 C 18 43 20 46 26 46 H 34.5 Z"/>
+            <path class="plaque-stroke" d="M 34.5 2 H 26 C 20 2 18 5 18 9 C 12 9 8 14 7 19 C 5.5 22 3 23.5 1.5 24 C 3 24.5 5.5 26 7 29 C 8 34 12 39 18 39 C 18 43 20 46 26 46 H 34.5" stroke-width="2" stroke-linejoin="round"/>
+            <path class="plaque-curl" d="M 18 9 C 12.5 9.5 10.5 14 12 17.5 C 13.5 20.5 17.5 20.5 18.5 17.8 C 19.2 15.8 17.2 14.2 15.6 15.2" stroke-width="1.7" stroke-linecap="round"/>
+            <path class="plaque-curl" d="M 18 39 C 12.5 38.5 10.5 34 12 30.5 C 13.5 27.5 17.5 27.5 18.5 30.2 C 19.2 32.2 17.2 33.8 15.6 32.8" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Jardín progresivo de Lycoris radiata y pétalos en primer plano decorativo (pointer-events: none, siempre visible y sin tapar botones ni textos) -->
+  <div class="lycoris-layer" id="lycorisLayer" aria-hidden="true">
+    <svg class="lycoris-cluster lycoris-cluster--left" id="lycorisLeft" viewBox="0 0 240 340" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+    <svg class="lycoris-cluster lycoris-cluster--right" id="lycorisRight" viewBox="0 0 240 340" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+    <svg class="lycoris-cluster lycoris-cluster--garden" id="lycorisGarden" viewBox="0 0 600 200" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
