@@ -1086,6 +1086,60 @@ body[data-lanterns="celebration"] .lantern {
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* En Fases 1–3 la luna se corre suavemente a la izquierda para dar espacio al personaje */
+body[data-phase="0"] .moon-visual-wrap,
+body[data-phase="1"] .moon-visual-wrap,
+body[data-phase="2"] .moon-visual-wrap {
+  transform: translate3d(clamp(-58px, -13vw, -42px), 0, 0);
+}
+
+/* Personajes acompañantes (Fase 1: Jinshi, Fase 2: Itachi, Fase 3: Spider-Man) */
+.phase-characters {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.phase-char {
+  position: absolute;
+  right: clamp(8px, 3.5vw, 22px);
+  bottom: -4px;
+  width: clamp(98px, 27vw, 126px);
+  opacity: 0;
+  transform: translate3d(10px, 16px, 0) scale(0.92);
+  filter: drop-shadow(0 6px 14px rgba(5, 8, 22, 0.56));
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body[data-phase="0"] .phase-char--jinshi,
+body[data-phase="1"] .phase-char--itachi,
+body[data-phase="2"] .phase-char--spiderman {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.phase-char-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.char-idle {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: charBreath 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes charBreath {
+  0% { transform: translate3d(0, 0, 0) rotate(-0.8deg); }
+  100% { transform: translate3d(0, -2.5px, 0) rotate(0.8deg); }
 }
 
 .moon-halo,
@@ -1922,6 +1976,10 @@ body[data-phase="3"] .phase-card {
   .moon-visual-wrap {
     width: 98px;
     height: 98px;
+  }
+
+  .phase-char {
+    width: 86px;
   }
 
   .phase-card {

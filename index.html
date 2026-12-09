@@ -480,6 +480,285 @@
                   </svg>
                 </div>
 
+                <!-- Personajes acompañantes por fase lunar (Fase 1: Jinshi, Fase 2: Itachi, Fase 3: Spider-Man) -->
+                <div class="phase-characters" aria-hidden="true">
+                  <!-- Fase 1 (Luna Nueva): Jinshi — Los Diarios de la Boticaria -->
+                  <div class="phase-char phase-char--jinshi" data-char-phase="0">
+                    <svg class="phase-char-svg" viewBox="0 0 140 152" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de Jinshi de Los Diarios de la Boticaria">
+                      <defs>
+                        <linearGradient id="jinshiHair" x1="0.3" y1="0" x2="0.7" y2="1">
+                          <stop offset="0%" stop-color="#3E366B"/>
+                          <stop offset="52%" stop-color="#251F46"/>
+                          <stop offset="100%" stop-color="#17132E"/>
+                        </linearGradient>
+                        <linearGradient id="jinshiRobe" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#4A3873"/>
+                          <stop offset="60%" stop-color="#312450"/>
+                          <stop offset="100%" stop-color="#201736"/>
+                        </linearGradient>
+                        <linearGradient id="jinshiGold" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#FCEBB0"/>
+                          <stop offset="55%" stop-color="#D4AF37"/>
+                          <stop offset="100%" stop-color="#9E7620"/>
+                        </linearGradient>
+                        <radialGradient id="jinshiSkin" cx="46%" cy="38%" r="65%">
+                          <stop offset="0%" stop-color="#FFF5EC"/>
+                          <stop offset="75%" stop-color="#F7DFD0"/>
+                          <stop offset="100%" stop-color="#E7C5B3"/>
+                        </radialGradient>
+                      </defs>
+
+                      <g class="char-idle">
+                        <!-- Destellos suaves imperiales -->
+                        <circle cx="22" cy="40" r="1.8" fill="#E9C46A" opacity="0.75"/>
+                        <circle cx="118" cy="30" r="1.4" fill="#B5A6F0" opacity="0.75"/>
+                        <path d="M 118 52 L 120 48 L 122 52 L 126 54 L 122 56 L 120 60 L 118 56 L 114 54 Z" fill="#F2D785" opacity="0.8"/>
+
+                        <!-- Cabello largo cayendo por detrás -->
+                        <path d="M 38 48 C 28 74 26 112 31 152 H 109 C 114 112 112 74 102 48 C 94 28 46 28 38 48 Z" fill="url(#jinshiHair)"/>
+
+                        <!-- Moño alto tradicional + horquilla dorada (kanzashi) con borla -->
+                        <ellipse cx="70" cy="24" rx="15" ry="11" fill="url(#jinshiHair)"/>
+                        <path d="M 55 24 C 62 28 78 28 85 24" stroke="url(#jinshiGold)" stroke-width="2.4" stroke-linecap="round"/>
+                        <!-- Horquilla larga dorada -->
+                        <path d="M 40 28 L 104 17" stroke="url(#jinshiGold)" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="104" cy="17" r="3.4" fill="url(#jinshiGold)"/>
+                        <path d="M 104 20.5 V 31" stroke="#E9C46A" stroke-width="1.1"/>
+                        <circle cx="104" cy="32.5" r="2.1" fill="#A6D9C5"/>
+
+                        <!-- Túnica hanfu palaciega índigo/púrpura con solapas doradas -->
+                        <path d="M 24 152 C 26 122 40 107 58 102 H 82 C 100 107 114 122 116 152 Z" fill="url(#jinshiRobe)"/>
+                        <!-- Cuello interior claro y solapa cruzada en Y -->
+                        <path d="M 56 102 L 70 124 L 84 102 Z" fill="#F6EFE2"/>
+                        <path d="M 52 103 L 76 142 L 69 152 L 45 110 Z" fill="#2A1E46"/>
+                        <path d="M 88 103 L 64 142 L 71 152 L 95 110 Z" fill="#3B2B60"/>
+                        <!-- Bordado dorado en las solapas -->
+                        <path d="M 53 103 L 76 140 M 87 103 L 62 146" stroke="url(#jinshiGold)" stroke-width="2.3" stroke-linecap="round"/>
+                        <path d="M 48 106 L 68 139 M 92 106 L 70 144" stroke="rgba(233, 196, 106, 0.45)" stroke-width="0.9" stroke-linecap="round"/>
+
+                        <!-- Cuello y rostro delicado -->
+                        <rect x="63" y="88" width="14" height="17" rx="6" fill="#EBCBB9"/>
+                        <path d="M 46 58 C 46 42 56 34 70 34 C 84 34 94 42 94 58 C 94 76 83 92 70 94 C 57 92 46 76 46 58 Z" fill="url(#jinshiSkin)"/>
+
+                        <!-- Rubor sutil -->
+                        <ellipse cx="55" cy="73" rx="4.5" ry="2.4" fill="#F29E9E" opacity="0.28"/>
+                        <ellipse cx="85" cy="73" rx="4.5" ry="2.4" fill="#F29E9E" opacity="0.28"/>
+
+                        <!-- Ojos violetas luminosos (estilo elegante de Jinshi) -->
+                        <g>
+                          <!-- Ojo izquierdo -->
+                          <path d="M 52 63 C 56 59.5 62 59.5 65.5 62.5" stroke="#1E1838" stroke-width="2.2" stroke-linecap="round"/>
+                          <ellipse cx="59" cy="65.5" rx="4.6" ry="4.4" fill="#5A4596"/>
+                          <ellipse cx="59" cy="66.8" rx="3.4" ry="2.5" fill="#8D76DE" opacity="0.72"/>
+                          <circle cx="59" cy="65.2" r="2.1" fill="#1D1638"/>
+                          <circle cx="60.8" cy="63.6" r="1.45" fill="#FFFFFF"/>
+                          <circle cx="57.4" cy="67.5" r="0.7" fill="#F7E6B5"/>
+
+                          <!-- Ojo derecho -->
+                          <path d="M 88 63 C 84 59.5 78 59.5 74.5 62.5" stroke="#1E1838" stroke-width="2.2" stroke-linecap="round"/>
+                          <ellipse cx="81" cy="65.5" rx="4.6" ry="4.4" fill="#5A4596"/>
+                          <ellipse cx="81" cy="66.8" rx="3.4" ry="2.5" fill="#8D76DE" opacity="0.72"/>
+                          <circle cx="81" cy="65.2" r="2.1" fill="#1D1638"/>
+                          <circle cx="82.8" cy="63.6" r="1.45" fill="#FFFFFF"/>
+                          <circle cx="79.4" cy="67.5" r="0.7" fill="#F7E6B5"/>
+                        </g>
+
+                        <!-- Cejas finas y sonrisa serena encantadora -->
+                        <path d="M 53 56.5 Q 59 54 64.5 56" stroke="#352B5C" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M 75.5 56 Q 81 54 87 56.5" stroke="#352B5C" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M 69.5 72.5 L 70.5 74.2" stroke="#CFA592" stroke-width="1.1" stroke-linecap="round"/>
+                        <path d="M 64.5 80.5 Q 70 84.5 75.8 80.2" stroke="#A65E5A" stroke-width="1.5" stroke-linecap="round"/>
+
+                        <!-- Flequillo sedoso y mechones frontales enmarcando el rostro -->
+                        <path d="M 43 56 C 43 34 55 24 70 24 C 85 24 97 34 97 56 C 95 45 88 39 81 42 C 76 44 74 52 72 58 C 70 49 67 43 61 42 C 53 41 47 47 43 56 Z" fill="url(#jinshiHair)"/>
+                        <path d="M 46 52 C 42 74 44 102 49 124 C 42 110 38 86 41 58 Z" fill="url(#jinshiHair)"/>
+                        <path d="M 94 52 C 98 74 96 102 91 124 C 98 110 102 86 99 58 Z" fill="url(#jinshiHair)"/>
+                        <!-- Brillo sutil violeta en el cabello -->
+                        <path d="M 53 34 Q 70 28 87 34" stroke="#7668B8" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+                      </g>
+                    </svg>
+                  </div>
+
+                  <!-- Fase 2 (Cuarto Creciente): Itachi Uchiha — Naruto -->
+                  <div class="phase-char phase-char--itachi" data-char-phase="1">
+                    <svg class="phase-char-svg" viewBox="0 0 140 152" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de Itachi Uchiha de Naruto">
+                      <defs>
+                        <linearGradient id="itachiHair" x1="0.3" y1="0" x2="0.7" y2="1">
+                          <stop offset="0%" stop-color="#272A36"/>
+                          <stop offset="60%" stop-color="#14161F"/>
+                          <stop offset="100%" stop-color="#0B0C12"/>
+                        </linearGradient>
+                        <linearGradient id="itachiPlate" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#B9C1D0"/>
+                          <stop offset="50%" stop-color="#7D8798"/>
+                          <stop offset="100%" stop-color="#535B6B"/>
+                        </linearGradient>
+                        <radialGradient id="itachiSkin" cx="46%" cy="38%" r="65%">
+                          <stop offset="0%" stop-color="#FBF0E6"/>
+                          <stop offset="78%" stop-color="#EED5C4"/>
+                          <stop offset="100%" stop-color="#DBBCAA"/>
+                        </radialGradient>
+                      </defs>
+
+                      <g class="char-idle">
+                        <!-- Silueta diminuta de cuervo en el fondo nocturno -->
+                        <path d="M 108 32 C 113 26 121 25 127 29 C 122 30 118 33 116 37 C 113 33 108 33 102 35 C 105 33 106 32.5 108 32 Z" fill="#101320" stroke="rgba(212, 175, 55, 0.25)" stroke-width="0.6"/>
+
+                        <!-- Cabello trasero y coleta baja -->
+                        <path d="M 41 44 C 33 66 35 96 42 122 H 98 C 105 96 107 66 99 44 C 92 22 48 22 41 44 Z" fill="url(#itachiHair)"/>
+
+                        <!-- Capa Akatsuki de cuello alto (negra con interior carmesí y nube roja) -->
+                        <path d="M 18 152 C 21 118 36 102 52 96 H 88 C 104 102 119 118 122 152 Z" fill="#151722"/>
+                        <!-- Cuello alto con forro rojo carmesí -->
+                        <path d="M 42 104 L 46 84 L 94 84 L 98 104 L 70 116 Z" fill="#8C1D24"/>
+                        <path d="M 42 104 L 44 86 L 54 104 L 70 114 L 86 104 L 96 86 L 98 104 L 70 122 Z" fill="#1B1E2B" stroke="#2D3144" stroke-width="0.8"/>
+                        <!-- Cierre central sutil -->
+                        <path d="M 70 116 V 152" stroke="#2B3042" stroke-width="1.4"/>
+                        <!-- Nube roja Akatsuki con borde blanco fino en la capa -->
+                        <g transform="translate(81 124) scale(0.78)">
+                          <path d="M 4 18 H 30 C 35 18 38 14 37 10 C 36 6 32 5 29 7 C 27 2 20 0 15 3 C 11 5 10 9 10 10 C 6 9 2 11 2 15 C 2 17 3 18 4 18 Z" fill="#C9242B" stroke="#F6EFE2" stroke-width="1.5" stroke-linejoin="round"/>
+                        </g>
+
+                        <!-- Cuello y rostro sereno -->
+                        <rect x="63" y="86" width="14" height="16" rx="5" fill="#DFC0AE"/>
+                        <path d="M 47 56 C 47 40 57 32 70 32 C 83 32 93 40 93 56 C 93 74 82 91 70 93 C 58 91 47 74 47 56 Z" fill="url(#itachiSkin)"/>
+
+                        <!-- Banda ninja (hitai-ate) con placa metálica y símbolo tachado -->
+                        <path d="M 45 45 Q 70 39 95 45 L 94 54 Q 70 49 46 54 Z" fill="#1C2234"/>
+                        <rect x="54" y="42.5" width="32" height="10.5" rx="2" fill="url(#itachiPlate)" stroke="#2F3545" stroke-width="0.9"/>
+                        <!-- Remaches laterales -->
+                        <circle cx="57" cy="47.8" r="0.9" fill="#3B4252"/>
+                        <circle cx="83" cy="47.8" r="0.9" fill="#3B4252"/>
+                        <!-- Espiral de Konoha + corte horizontal icónico de Itachi -->
+                        <path d="M 67 49.5 C 67 46 72 45.5 72.5 48 C 72.8 49.5 70.5 50.2 69.5 49" stroke="#2D3342" stroke-width="1" stroke-linecap="round"/>
+                        <path d="M 59 47.8 L 81 47.8" stroke="#181B24" stroke-width="1.35" stroke-linecap="round"/>
+
+                        <!-- Ojos Sharingan (carmesí con tomoe) -->
+                        <g>
+                          <!-- Ojo izquierdo -->
+                          <path d="M 52.5 63.5 L 65.5 64.5" stroke="#181A24" stroke-width="2" stroke-linecap="round"/>
+                          <ellipse cx="59.5" cy="66.5" rx="4.2" ry="3.4" fill="#D4262E"/>
+                          <circle cx="59.5" cy="66.5" r="1.4" fill="#121318"/>
+                          <circle cx="57.2" cy="65.2" r="0.7" fill="#121318"/>
+                          <circle cx="61.8" cy="65.5" r="0.7" fill="#121318"/>
+                          <circle cx="59.4" cy="68.8" r="0.7" fill="#121318"/>
+                          <circle cx="60.9" cy="65.1" r="0.95" fill="#FFFFFF" opacity="0.88"/>
+
+                          <!-- Ojo derecho -->
+                          <path d="M 87.5 63.5 L 74.5 64.5" stroke="#181A24" stroke-width="2" stroke-linecap="round"/>
+                          <ellipse cx="80.5" cy="66.5" rx="4.2" ry="3.4" fill="#D4262E"/>
+                          <circle cx="80.5" cy="66.5" r="1.4" fill="#121318"/>
+                          <circle cx="78.2" cy="65.5" r="0.7" fill="#121318"/>
+                          <circle cx="82.8" cy="65.2" r="0.7" fill="#121318"/>
+                          <circle cx="80.6" cy="68.8" r="0.7" fill="#121318"/>
+                          <circle cx="81.9" cy="65.1" r="0.95" fill="#FFFFFF" opacity="0.88"/>
+                        </g>
+
+                        <!-- Líneas características bajo los ojos de Itachi -->
+                        <path d="M 63.5 69.5 L 59.5 76.5" stroke="#B68B78" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+                        <path d="M 76.5 69.5 L 80.5 76.5" stroke="#B68B78" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+
+                        <!-- Cejas, nariz y expresión tranquila -->
+                        <path d="M 53 59.5 L 65 61" stroke="#1D202C" stroke-width="1.35" stroke-linecap="round"/>
+                        <path d="M 87 59.5 L 75 61" stroke="#1D202C" stroke-width="1.35" stroke-linecap="round"/>
+                        <path d="M 69.8 72.5 L 70.4 74.2" stroke="#C59C89" stroke-width="1.1" stroke-linecap="round"/>
+                        <path d="M 65.5 81.2 Q 70 82.8 74.5 81" stroke="#8C5950" stroke-width="1.35" stroke-linecap="round"/>
+
+                        <!-- Cabello superior puntiagudo y los dos mechones largos frontales característicos -->
+                        <path d="M 41 48 C 40 28 53 18 70 18 C 87 18 100 28 99 48 C 93 38 82 35 70 36 C 58 35 47 38 41 48 Z" fill="url(#itachiHair)"/>
+                        <!-- Dos mechones largos a cada lado del rostro -->
+                        <path d="M 52 43 C 47 64 46 88 50 112 C 42 98 40 72 44 46 Z" fill="url(#itachiHair)"/>
+                        <path d="M 88 43 C 93 64 94 88 90 112 C 98 98 100 72 96 46 Z" fill="url(#itachiHair)"/>
+                        <!-- Mechón central corto sobre la banda -->
+                        <path d="M 67 34 L 70 46 L 73 34 Z" fill="url(#itachiHair)"/>
+                      </g>
+                    </svg>
+                  </div>
+
+                  <!-- Fase 3 (Gibosa Creciente): Spider-Man -->
+                  <div class="phase-char phase-char--spiderman" data-char-phase="2">
+                    <svg class="phase-char-svg" viewBox="0 0 140 152" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de Spider-Man">
+                      <defs>
+                        <radialGradient id="spideyRed" cx="42%" cy="32%" r="70%">
+                          <stop offset="0%" stop-color="#E6343D"/>
+                          <stop offset="58%" stop-color="#C21D26"/>
+                          <stop offset="100%" stop-color="#871118"/>
+                        </radialGradient>
+                        <linearGradient id="spideyBlue" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#264785"/>
+                          <stop offset="100%" stop-color="#14264D"/>
+                        </linearGradient>
+                        <clipPath id="spideyHeadClip">
+                          <path d="M 44 60 C 44 38 55 26 70 26 C 85 26 96 38 96 60 C 96 79 84 95 70 98 C 56 95 44 79 44 60 Z"/>
+                        </clipPath>
+                      </defs>
+
+                      <!-- Telaraña fina plateada en la esquina superior derecha -->
+                      <g stroke="rgba(246, 239, 226, 0.28)" stroke-width="0.85" fill="none">
+                        <path d="M 136 4 L 94 26 M 136 4 L 106 46 M 136 4 L 124 58"/>
+                        <path d="M 114 15 Q 118 24 126 28"/>
+                        <path d="M 102 22 Q 110 35 125 43"/>
+                      </g>
+
+                      <g class="char-idle">
+                        <!-- Hombros y torso del traje (azul noche + centro rojo) -->
+                        <path d="M 20 152 C 23 120 38 106 58 101 H 82 C 102 106 117 120 120 152 Z" fill="url(#spideyBlue)"/>
+                        <!-- Pecho rojo central en V y hombros rojos -->
+                        <path d="M 46 104 L 54 152 H 86 L 94 104 C 86 101 54 101 46 104 Z" fill="url(#spideyRed)"/>
+                        <path d="M 33 116 C 41 107 50 103 58 102 L 46 124 Z" fill="url(#spideyRed)"/>
+                        <path d="M 107 116 C 99 107 90 103 82 102 L 94 124 Z" fill="url(#spideyRed)"/>
+
+                        <!-- Líneas sutiles de telaraña en el pecho -->
+                        <g stroke="#2C080B" stroke-width="0.9" opacity="0.65">
+                          <path d="M 52 108 Q 70 113 88 108"/>
+                          <path d="M 50 122 Q 70 127 90 122"/>
+                          <path d="M 53 136 Q 70 140 87 136"/>
+                          <path d="M 60 103 L 58 152"/>
+                          <path d="M 80 103 L 82 152"/>
+                        </g>
+
+                        <!-- Emblema negro de la araña en el pecho -->
+                        <g fill="#12141C" stroke="#12141C" stroke-width="1.3" stroke-linecap="round">
+                          <circle cx="70" cy="123" r="2.6"/>
+                          <ellipse cx="70" cy="130" rx="3.4" ry="4.8"/>
+                          <!-- Patas de la araña -->
+                          <path d="M 67 123 L 61 118 L 59 113 M 73 123 L 79 118 L 81 113" fill="none"/>
+                          <path d="M 66 126 L 59 124 L 57 128 M 74 126 L 81 124 L 83 128" fill="none"/>
+                          <path d="M 67 129 L 60 133 L 58 139 M 73 129 L 80 133 L 82 139" fill="none"/>
+                        </g>
+
+                        <!-- Cuello rojo -->
+                        <rect x="61" y="88" width="18" height="17" rx="6" fill="#A61820"/>
+
+                        <!-- Cabeza con máscara roja -->
+                        <path d="M 44 60 C 44 38 55 26 70 26 C 85 26 96 38 96 60 C 96 79 84 95 70 98 C 56 95 44 79 44 60 Z" fill="url(#spideyRed)"/>
+
+                        <!-- Patrón fino de telaraña en la máscara -->
+                        <g clip-path="url(#spideyHeadClip)" stroke="#23070A" stroke-width="0.9" opacity="0.72" fill="none">
+                          <!-- Líneas radiales desde el puente nasal (70, 62) -->
+                          <path d="M 70 62 V 24 M 70 62 V 100"/>
+                          <path d="M 70 62 L 46 28 M 70 62 L 94 28"/>
+                          <path d="M 70 62 L 38 52 M 70 62 L 102 52"/>
+                          <path d="M 70 62 L 42 78 M 70 62 L 98 78"/>
+                          <path d="M 70 62 L 54 96 M 70 62 L 86 96"/>
+                          <!-- Anillos concéntricos de telaraña -->
+                          <circle cx="70" cy="62" r="14"/>
+                          <circle cx="70" cy="62" r="24"/>
+                          <circle cx="70" cy="62" r="34"/>
+                        </g>
+
+                        <!-- Lentes blancos expresivos con borde negro grueso -->
+                        <g>
+                          <!-- Lente izquierdo -->
+                          <path d="M 49 55 C 54 54 63 59 66.5 67.5 C 61 72 52 71 49.5 64.5 C 48.2 61 48.2 57.5 49 55 Z" fill="#FAF8F4" stroke="#14161E" stroke-width="3.2" stroke-linejoin="round"/>
+                          <!-- Lente derecho (ligeramente entrecerrado con actitud simpática) -->
+                          <path d="M 91 56.5 C 86 55.5 77 60 73.5 67.5 C 79 71.5 87.5 70.5 90.2 64.8 C 91.5 62 91.6 58.8 91 56.5 Z" fill="#FAF8F4" stroke="#14161E" stroke-width="3.2" stroke-linejoin="round"/>
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+
                 <!-- Cameo de Snow (aparece solo cuando el botón muestra "Snow ya aprobó el plan") -->
                 <div class="snow-cameo" id="snowCameo" aria-hidden="true">
                   <svg class="snow-cameo-svg" viewBox="0 0 180 146" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Snow aprobando el plan con su corbatín de puntos blancos">
