@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function createLanterns() {
     const configs = [
-      // 8 faroles base (visibles suavemente en Luna Llena y en pantalla final)
+      // 8 faroles base (visibles suavemente en el sobre inicial, en Luna Llena y en pantalla final)
       { x: 10, size: 28, dur: 20, delay: -3, drift: 18, opacity: 0.72, base: true },
       { x: 24, size: 36, dur: 17, delay: -10, drift: -16, opacity: 0.84, base: true },
       { x: 42, size: 22, dur: 24, delay: -6, drift: 12, opacity: 0.56, base: true },
@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     lanternsLayer.appendChild(fragment);
-    body.setAttribute('data-lanterns', 'none');
+    body.setAttribute('data-lanterns', 'gentle');
   }
 
   /* ------------------------------------------------------------------------
@@ -666,6 +666,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.setTimeout(() => {
       envelopeTrigger.classList.add('is-fading');
+      body.setAttribute('data-lanterns', currentPhaseIndex === 3 ? 'gentle' : 'none');
     }, 1020);
 
     window.setTimeout(() => {
@@ -795,10 +796,15 @@ document.addEventListener('DOMContentLoaded', () => {
       animateMoonTo(phase.illumination);
     }
 
-    if (body.getAttribute('data-stage') !== 'final') {
-      body.setAttribute('data-lanterns', safeIndex === 3 ? 'gentle' : 'none');
+    const stage = body.getAttribute('data-stage');
+    if (stage !== 'final') {
+      if (stage === 'envelope') {
+        body.setAttribute('data-lanterns', 'gentle');
+      } else {
+        body.setAttribute('data-lanterns', safeIndex === 3 ? 'gentle' : 'none');
+      }
 
-      if (body.getAttribute('data-stage') === 'moon') {
+      if (stage === 'moon') {
         body.setAttribute('data-lycoris', String(safeIndex));
         setBreezeTarget(safeIndex === 3 ? 1 : 0);
       }

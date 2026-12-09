@@ -580,16 +580,16 @@ body[data-lanterns="celebration"] .lanterns-layer {
   transition: opacity 0.9s ease;
 }
 
+.lantern--base {
+  animation: lanternFloat var(--dur, 18s) linear var(--delay, 0s) infinite;
+}
+
 .lantern--extra {
   display: none;
 }
 
 body[data-lanterns="celebration"] .lantern--extra {
   display: block;
-}
-
-body[data-lanterns="gentle"] .lantern--base,
-body[data-lanterns="celebration"] .lantern {
   animation: lanternFloat var(--dur, 18s) linear var(--delay, 0s) infinite;
 }
 
